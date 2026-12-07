@@ -22,3 +22,6 @@
 #weekly-shopping,#weekly-meals,#shopping-guide,#shopping-form{scroll-margin-top:24px}
 @media(max-width:620px){.food-categories{grid-template-columns:1fr}.food-actions .secondary{max-width:100%;white-space:normal}}
 @media print{.food-actions,.food-jump,.shopping-guide,.food-tool-note{display:none!important}}
+@media(min-width:1000px){.utility-grid.meal-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:641px) and (max-width:999px){.utility-grid.meal-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#weekly-shopping-status:empty,#shopping-count:empty{display:none}
