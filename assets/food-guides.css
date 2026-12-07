@@ -1,0 +1,24 @@
+.food-jump,.food-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.food-jump{margin:28px 0 0}
+.food-jump a{text-decoration:none}
+.food-wide{grid-column:1/-1}
+.food-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+.food-categories>div,.food-template{padding:14px 16px;background:var(--sage);border:1px solid var(--line);border-radius:16px}
+.food-categories dt{font-weight:750;margin:0 0 4px}
+.food-categories dd{margin:0;line-height:1.55}
+.food-copy-status:empty{display:none}
+.food-copy-status,.food-tool-note{color:var(--muted);font-size:14px}
+.food-template{white-space:pre-wrap;line-height:1.65;font:inherit;line-height:1.65;margin:15px 0}
+.shopping-tool-actions{margin-top:24px}
+.shopping-guide{margin-top:30px}
+.shopping-guide article p+p{margin-top:10px}
+.food-steps{padding-left:22px;line-height:1.6;margin:12px 0}
+.food-steps li+li{margin-top:7px}
+.food-timing{background:var(--sage);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-top:30px}
+.food-timing h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}
+.food-timing p{margin:0;line-height:1.6}
+.dinner-cards{margin-top:18px}
+.food-time{display:inline-block;background:var(--sage);color:var(--green);font-weight:700;font-size:14px;padding:5px 10px;border-radius:20px;margin-bottom:10px}
+#weekly-shopping,#weekly-meals,#shopping-guide,#shopping-form{scroll-margin-top:24px}
+@media(max-width:620px){.food-categories{grid-template-columns:1fr}.food-actions .secondary{max-width:100%;white-space:normal}}
+@media print{.food-actions,.food-jump,.shopping-guide,.food-tool-note{display:none!important}}
