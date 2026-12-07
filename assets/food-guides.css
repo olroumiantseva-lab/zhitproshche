@@ -25,3 +25,6 @@
 @media(min-width:1000px){.utility-grid.meal-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:641px) and (max-width:999px){.utility-grid.meal-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #weekly-shopping-status:empty,#shopping-count:empty{display:none}
+
+.guest-menu-cards article p+p{margin-top:10px}
+#guest-menu,#guest-shopping{scroll-margin-top:24px}
