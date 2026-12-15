@@ -1,1 +1,203 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Подписка 99 ₽ в месяц — ЖИТЬ ПРОЩЕ</title><meta name="description" content="Подписка ЖИТЬ ПРОЩЕ за 99 рублей в месяц: информация о планируемом доступе к дополнительным возможностям приготовления."><link rel="canonical" href="https://zhitproshche.ru/podpiska/"><link rel="stylesheet" href="/assets/styles.css?v=20261006-3"></head><body><header class="site-header"><a class="brand brand-logo" href="/"><img src="/assets/logo-zhit-proshche.webp?v=1" alt="Жить проще"></a><nav><a href="/prigotovit/">Приготовить</a><a href="/otvetit/">Ответить</a><a href="/podarit/">Подарить</a><a href="/vybrat/">Выбрать</a></nav></header><main style="max-width:820px;margin:60px auto;padding:0 20px 90px"><p class="eyebrow">ЖИТЬ ПРОЩЕ · Подписка</p><h1>Больше возможностей за 99 ₽ в месяц</h1><p class="lead">Планируемая подписка для регулярного подбора рецептов, меню на неделю и списка покупок.</p><div style="background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;margin:26px 0"><p style="font-size:40px;font-weight:800;margin:0">99 ₽ <span style="font-size:18px">/ месяц</span></p><h2>Что планируется включить</h2><ul><li>Дополнительные подборки рецептов после бесплатного лимита</li><li>Меню на неделю</li><li>Единый список покупок</li></ul><p><strong>Оформление подписки пока недоступно.</strong> Оплата и автоматическое предоставление доступа ещё не подключены. Деньги не списываются.</p></div><p><a class="primary subscription-link" href="/prigotovit/">Вернуться к рецептам →</a></p></main><footer class="site-footer"><b>ЖИТЬ ПРОЩЕ</b><span>Полезные решения на каждый день.</span></footer></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Доступ к инструментам: 99 ₽ разово или 990 ₽ на 30 дней — ЖИТЬ ПРОЩЕ</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Разовый запрос за 99 ₽ без подписки и привязки карты или полный доступ на 30 дней за 990 ₽ ко всем инструментам ЖИТЬ ПРОЩЕ.">
+  <link rel="canonical" href="https://zhitproshche.ru/podpiska/">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-4">
+  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+  <style>
+    .pricing-wrap{max-width:860px;margin:48px auto 80px;padding:0 20px}
+    .pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+    .plan-card{background:var(--card,#fff);border:1px solid var(--line,#e5e0d8);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px}
+    .plan-card.is-featured{border:2px solid var(--green,#3f6f45)}
+    .plan-price{font-size:38px;font-weight:800;line-height:1.1;margin:0}
+    .plan-price span{font-size:17px;font-weight:500;color:var(--muted,#666)}
+    .plan-card ul{margin:0;padding-left:18px;line-height:1.6}
+    .plan-card button{margin-top:auto;cursor:pointer}
+    .pay-banner{padding:20px 22px;border-radius:18px;border:1px solid var(--line,#e5e0d8);background:var(--card,#fff);margin:20px 0}
+    .pay-banner.is-ok{border-color:var(--green,#3f6f45);background:#f5f8f2}
+    .pay-banner.is-err{border-color:#c64b3d;background:#fdf4f3}
+    @media (max-width:720px){.pricing-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<noscript><div><img src="https://mc.yandex.ru/watch/113177540" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<header class="site-header">
+  <a class="brand brand-logo" href="/" aria-label="Жить проще"><img src="/assets/logo-zhit-proshche.webp?v=1" alt="Жить проще"></a>
+  <nav><a href="/prigotovit/">Приготовить</a><a href="/otvetit/">Ответить</a><a href="/podarit/">Подарить</a><a href="/vybrat/">Выбрать</a><a href="/esche/">Ещё</a></nav>
+</header>
+<main class="pricing-wrap">
+  <p class="eyebrow">ЖИТЬ ПРОЩЕ · Оплата</p>
+  <h1>Выберите удобный доступ</h1>
+  <p class="lead">Оплата проходит через Robokassa. Честный платёж без скрытых автосписаний.</p>
+
+  <div id="pay-status-box" class="pay-banner" hidden></div>
+  <p id="current-access-note" style="color:var(--muted,#666)"></p>
+
+  <section class="pricing-grid" aria-label="Тарифы">
+    <article class="plan-card is-featured" data-plan="single_99">
+      <p class="eyebrow" style="margin:0">Для одной задачи</p>
+      <p class="plan-price">99 ₽ <span>/ 1 запрос</span></p>
+      <ul>
+        <li>1 полный разбор, претензия или подбор ответа</li>
+        <li>Карта не привязывается, автосписаний нет</li>
+        <li>Результат сразу после возврата с оплаты</li>
+      </ul>
+      <button type="button" class="primary buy-btn" data-plan="single_99">Оплатить 99 ₽ через Robokassa →</button>
+    </article>
+
+    <article class="plan-card" data-plan="month_990">
+      <p class="eyebrow" style="margin:0">На весь месяц</p>
+      <p class="plan-price">990 ₽ <span>/ 30 дней</span></p>
+      <ul>
+        <li>Доступ ко всем инструментам на 30 дней</li>
+        <li>Подходит, если решаете задачи регулярно</li>
+        <li>Разовое продление без скрытых списаний</li>
+      </ul>
+      <button type="button" class="secondary buy-btn" data-plan="month_990">Подключить на 30 дней за 990 ₽ →</button>
+    </article>
+  </section>
+
+  <p style="font-size:14px;color:var(--muted,#666)">Нажимая кнопку оплаты, вы соглашаетесь с условиями <a href="/oferta/">публичной оферты</a> и <a href="/politika/">политикой обработки персональных данных</a>. Карта не привязывается, скрытых списаний нет.</p>
+</main>
+<footer class="site-footer"><b>ЖИТЬ ПРОЩЕ</b><span>Полезные решения. Проще.</span> · <a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></footer>
+
+<script src="/assets/config.js?v=20261215-4"></script>
+<script src="/assets/access.js?v=20261215-4"></script>
+<script>
+(() => {
+  const qs = new URLSearchParams(location.search);
+  const statusBox = document.getElementById("pay-status-box");
+  const accessNote = document.getElementById("current-access-note");
+  const returnKey = "zhitpro_return_after_pay";
+  let hasActiveMonth = false;
+
+  const incomingReturn = qs.get("return");
+  if (incomingReturn) {
+    try {
+      localStorage.setItem(returnKey, window.ZHITPRO_ACCESS.sanitizeReturnPath(incomingReturn));
+    } catch {}
+  }
+
+  function getReturnUrl() {
+    try {
+      return window.ZHITPRO_ACCESS.sanitizeReturnPath(localStorage.getItem(returnKey));
+    } catch {
+      return "/otvetit/";
+    }
+  }
+
+  async function refreshCurrentAccess() {
+    const info = await window.ZHITPRO_ACCESS.fetchAccessStatus();
+    if (info && info.status === "paid") {
+      hasActiveMonth = info.plan === "month_990" && Number(info.expires_at) > Date.now();
+      accessNote.textContent = "Сейчас у вас: " + window.ZHITPRO_ACCESS.formatAccessLabel(info);
+    } else {
+      hasActiveMonth = false;
+      accessNote.textContent = "";
+    }
+  }
+  refreshCurrentAccess();
+
+  function setBannerNodes(kind, nodes) {
+    statusBox.className = "pay-banner " + (kind === "ok" ? "is-ok" : kind === "err" ? "is-err" : "");
+    statusBox.replaceChildren(...nodes);
+    statusBox.hidden = false;
+  }
+
+  function showMessage(kind, titleText, extraText) {
+    const strong = document.createElement("strong");
+    strong.textContent = titleText;
+    const nodes = [strong];
+    if (extraText) {
+      nodes.push(document.createTextNode(" " + extraText));
+    }
+    setBannerNodes(kind, nodes);
+  }
+
+  async function pollOrderPaid(invId) {
+    showMessage("", "Проверяем подтверждение оплаты от Robokassa…", "");
+    for (let i = 0; i < 12; i++) {
+      const data = await window.ZHITPRO_ACCESS.fetchAccessStatus(invId);
+      if (data && data.status === "paid" && data.access_token) {
+        window.ZHITPRO_ACCESS.setAccessToken(data.access_token);
+        await refreshCurrentAccess();
+        const back = getReturnUrl();
+        const sep = back.includes("?") ? "&" : "?";
+        const strong = document.createElement("strong");
+        strong.textContent = "Оплата №" + Number(invId) + " подтверждена.";
+        const link = document.createElement("a");
+        link.className = "primary";
+        link.href = back + sep + "paid=1";
+        link.textContent = "Вернуться к задаче →";
+        link.style.cssText = "display:inline-block;margin-left:10px;padding:10px 16px;border-radius:10px;text-decoration:none";
+        setBannerNodes("ok", [strong, document.createTextNode(" Доступ открыт. "), link]);
+        return;
+      }
+      await new Promise((res) => setTimeout(res, 2000));
+    }
+
+    const strong = document.createElement("strong");
+    strong.textContent = "Подтверждение оплаты ещё в пути.";
+    const retryBtn = document.createElement("button");
+    retryBtn.type = "button";
+    retryBtn.className = "secondary";
+    retryBtn.textContent = "Проверить ещё раз";
+    retryBtn.style.marginLeft = "10px";
+    retryBtn.addEventListener("click", () => pollOrderPaid(invId));
+    setBannerNodes("err", [strong, document.createTextNode(" Если деньги списались, нажмите проверку: "), retryBtn]);
+  }
+
+  const payStatus = qs.get("status");
+  const invId = qs.get("InvId") || qs.get("inv_id");
+  if (payStatus === "success" && invId) {
+    pollOrderPaid(invId);
+  } else if (payStatus === "fail") {
+    showMessage("err", "Оплата отменена или не завершилась.", "Деньги не списаны. Вы можете выбрать вариант ниже.");
+  }
+
+  document.querySelectorAll(".buy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const plan = btn.dataset.plan;
+      if (hasActiveMonth) {
+        const back = getReturnUrl();
+        const strong = document.createElement("strong");
+        strong.textContent = "У вас уже активен доступ на 30 дней.";
+        const link = document.createElement("a");
+        link.href = back;
+        link.textContent = "Перейти к инструменту →";
+        link.style.marginLeft = "8px";
+        setBannerNodes("ok", [strong, document.createTextNode(" Повторно покупать 99 ₽ не нужно."), link]);
+        return;
+      }
+      btn.disabled = true;
+      const oldText = btn.textContent;
+      btn.textContent = "Готовим ссылку оплаты…";
+      window.ZHITPRO_ACCESS.reachMetric("checkout_click", { plan });
+      try {
+        const r = await fetch(window.ZHITPRO_ACCESS.apiEndpoint("checkout"), {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            plan,
+            anonymous_id: window.ZHITPRO_ACCESS.getAnonymousId(),
+          }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || !data.payment_url) throw new Error(data.error || "checkout_failed");
+        location.href = data.payment_url;
+      } catch {
+        showMessage("err", "Не удалось открыть оплату.", "Попробуйте ещё раз через несколько секунд.");
+        btn.disabled = false;
+        btn.textContent = oldText;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

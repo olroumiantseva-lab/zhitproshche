@@ -111,7 +111,7 @@
 <label>Что хотите?<select id="goal"><option value="">Выберите вариант</option><option>Согласиться</option><option>Отказать</option><option>Объяснить</option><option>Договориться</option><option>Другое</option></select></label>
 <label>Как ответить?<select id="tone"><option value="">Выберите вариант</option><option>Мягко</option><option>Спокойно</option><option>Уверенно</option><option>Коротко</option></select></label>
 </div>
-<button class="primary answer-submit" type="submit">Предложить ответы →</button><p class="answer-free">Бесплатно. Без регистрации.</p><p id="answer-status" class="answer-status" role="status"></p>
+<button class="primary answer-submit" type="submit">Предложить ответы →</button><p id="answer-access-note" class="answer-free">Бесплатно: до 2 запросов в день. Без регистрации.</p><p id="answer-status" class="answer-status" role="status"></p>
 </form><div id="answer-results" class="answer-results" hidden></div>
 </section>
 <section class="answer-benefits"><article><b>Три готовых варианта</b><span>Можно выбрать тот, который больше похож на вас.</span></article><article><b>Подходящий тон</b><span>Мягко, спокойно, уверенно или коротко.</span></article><article><b>Можно сразу скопировать</b><span>И отправить в мессенджере или по почте.</span></article></section>
@@ -160,9 +160,22 @@
 <a class="seo-answer-cta" href="#answer-form">Подобрать свой ответ →</a>
 </section>
 </main>
-<footer class="site-footer"><b>ЖИТЬ ПРОЩЕ</b><span>Полезные решения. Проще.</span></footer>
+<footer class="site-footer"><b>ЖИТЬ ПРОЩЕ</b><span>Полезные решения. Проще.</span> · <a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></footer>
+<script src="/assets/config.js?v=20261215-2"></script>
+<script src="/assets/access.js?v=20261215-2"></script>
 <script>
 const form=document.getElementById('answer-form'),results=document.getElementById('answer-results'),statusEl=document.getElementById('answer-status');
+const tool=window.ZHITPRO_ACCESS.createToolController({
+ form,
+ fieldIds:['incoming','relation','goal','tone'],
+ draftKey:'zhitpro_answer_draft_v1',
+ statusEl,
+ noteEl:document.getElementById('answer-access-note'),
+ fromSlug:'otvetit',
+ returnPath:'/otvetit/',
+ submitBtnText:'Предложить ответы →'
+});
+
 form.addEventListener('submit',async function(e){
  e.preventDefault();
  const message=document.getElementById('incoming').value.trim();
@@ -170,16 +183,23 @@ form.addEventListener('submit',async function(e){
  const btn=form.querySelector('.answer-submit');
  btn.disabled=true;btn.textContent='Подбираем варианты…';statusEl.textContent='';results.hidden=true;
  try{
-  const r=await fetch('https://jslurmtzygkrzqmqbtrc.supabase.co/functions/v1/answer-suggest',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({message:message,relation:document.getElementById('relation').value,goal:document.getElementById('goal').value,tone:document.getElementById('tone').value})});
-  const data=await r.json();
-  if(!r.ok||!Array.isArray(data.answers)) throw new Error('bad_response');
+  const res=await tool.request('answer',{
+   message:message,
+   relation:document.getElementById('relation').value,
+   goal:document.getElementById('goal').value,
+   tone:document.getElementById('tone').value
+  });
+  if(res.limited) return;
+  if(!res.ok||!Array.isArray(res.data.answers)) throw new Error('bad_response');
+  const data=res.data;
   results.innerHTML='<h2>Три варианта ответа</h2>'+data.answers.map(function(a,i){return '<article><small>Вариант '+(i+1)+(a.label?' · '+escapeHtml(a.label):'')+'</small><p>'+escapeHtml(a.text)+'</p><button type="button" class="copy-answer" data-i="'+i+'">Скопировать</button></article>';}).join('');
   results.hidden=false;
-  results.querySelectorAll('.copy-answer').forEach(function(b){b.addEventListener('click',async function(){await navigator.clipboard.writeText(data.answers[Number(b.dataset.i)].text);b.textContent='Скопировано ✓';setTimeout(function(){b.textContent='Скопировать';},1600);});});
+  results.querySelectorAll('.copy-answer').forEach(function(b){b.addEventListener('click',function(){window.ZHITPRO_ACCESS.copyTextSafe(data.answers[Number(b.dataset.i)].text,b,'Скопировать');});});
+  window.ZHITPRO_ACCESS.reachMetric('answers_generated');
   results.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(err){statusEl.textContent='Не получилось подобрать ответы. Попробуйте ещё раз.';}
  finally{btn.disabled=false;btn.textContent='Предложить ответы →';}
 });
-document.querySelectorAll('.answer-example').forEach(function(card){card.addEventListener('click',function(){document.getElementById('incoming').value=card.dataset.text;document.getElementById('incoming').focus();document.querySelector('.answer-generator').scrollIntoView({behavior:'smooth',block:'start'});});});
+document.querySelectorAll('.answer-example').forEach(function(card){card.addEventListener('click',function(){document.getElementById('incoming').value=card.dataset.text;tool.saveDraft();document.getElementById('incoming').focus();document.querySelector('.answer-generator').scrollIntoView({behavior:'smooth',block:'start'});});});
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 </script></body></html>
