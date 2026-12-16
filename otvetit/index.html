@@ -121,6 +121,7 @@
  <h2 id="reply-example-title">Как коротко и вежливо отказать по работе</h2>
  <p class="guide-lead">Опишите ситуацию или вставьте сообщение, укажите, кому отвечаете, свою цель и тон. Получите три варианта, которые можно отредактировать перед отправкой.</p>
  <div class="guide-grid"><article><h3>Пример: коллега просит взять задачу сегодня</h3><p>Если у вас нет времени, назовите ограничение и не обещайте того, чего не сможете сделать. Вариант ответа: «Сегодня не смогу взять эту задачу: день уже расписан. Если срок можно сдвинуть, давайте обсудим завтра».</p></article><article><h3>Как получить свой вариант</h3><p>Опишите просьбу без имён, телефонов и других лишних данных. Выберите «По работе», цель «Отказать» и тон «Спокойно». Проверьте перед отправкой, что в получившемся тексте нет обещаний, которых вы не давали.</p></article></div>
+ <nav class="guide-links" aria-label="Частые ситуации"><a href="/chto-otvetit-nachalniku/">Что ответить начальнику на резкий тон или переработку</a><a href="/pretenziya-v-upravlyayushchuyu-kompaniyu/">Претензия в УК</a><a href="/esche/">Все инструменты</a></nav>
 
 </section>
 <section class="seo-answer-examples" aria-labelledby="seo-answer-examples-heading">
@@ -173,7 +174,12 @@ const tool=window.ZHITPRO_ACCESS.createToolController({
  noteEl:document.getElementById('answer-access-note'),
  fromSlug:'otvetit',
  returnPath:'/otvetit/',
- submitBtnText:'Предложить ответы →'
+ submitBtnText:'Предложить ответы →',
+ prefill:{
+  storageKey:'zhitpro_answer_prefill',
+  textFieldId:'incoming',
+  params:{text:'incoming',incoming:'incoming',relation:'relation',goal:'goal',tone:'tone'}
+ }
 });
 
 form.addEventListener('submit',async function(e){

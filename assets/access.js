@@ -122,7 +122,21 @@
     return box;
   }
 
-  function createToolController({ form, fieldIds, draftKey, statusEl, noteEl, fromSlug, returnPath, submitBtnText }) {
+  function setFieldPrefill(el, rawVal) {
+    if (!el || typeof rawVal !== "string") return false;
+    const val = rawVal.trim();
+    if (!val) return false;
+    if (el.tagName === "SELECT") {
+      const opt = Array.from(el.options).find((o) => o.value === val || o.textContent.trim() === val);
+      if (!opt) return false;
+      el.value = opt.value;
+      return true;
+    }
+    el.value = val;
+    return true;
+  }
+
+  function createToolController({ form, fieldIds, draftKey, statusEl, noteEl, fromSlug, returnPath, submitBtnText, prefill }) {
     const paywallBox = ensurePaywallBox(form, fromSlug, returnPath);
 
     function saveDraft() {
@@ -155,6 +169,29 @@
       el.addEventListener("change", saveDraft);
     });
     loadDraft();
+
+    function applyPrefill() {
+      if (!prefill) return;
+      let applied = false;
+      try {
+        const qs = new URLSearchParams(location.search);
+        if (prefill.params) {
+          Object.entries(prefill.params).forEach(([param, elId]) => {
+            const v = qs.get(param);
+            if (v && setFieldPrefill(document.getElementById(elId), v)) applied = true;
+          });
+        }
+        if (prefill.storageKey && prefill.textFieldId) {
+          const saved = sessionStorage.getItem(prefill.storageKey);
+          if (saved) {
+            sessionStorage.removeItem(prefill.storageKey);
+            if (setFieldPrefill(document.getElementById(prefill.textFieldId), saved)) applied = true;
+          }
+        }
+      } catch {}
+      if (applied) saveDraft();
+    }
+    applyPrefill();
 
     async function refreshNote() {
       if (!noteEl) return;

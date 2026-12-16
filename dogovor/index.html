@@ -90,6 +90,7 @@
       </article>
     </div>
     <nav class="guide-links" aria-label="Полезные разделы">
+      <a href="/proverit-dogovor-arendy-kvartiry/">Что проверить в договоре аренды квартиры</a>
       <a href="/pretenziya/">Составить претензию, если уже нарушили условия</a>
       <a href="/vybrat/">Сравнить два предложения</a>
       <a href="/esche/">Все инструменты и чек-листы</a>
@@ -113,6 +114,11 @@ const tool = window.ZHITPRO_ACCESS.createToolController({
   fromSlug: "dogovor",
   returnPath: "/dogovor/",
   submitBtnText: "Разобрать документ →",
+  prefill: {
+    storageKey: "zhitpro_contract_prefill",
+    textFieldId: "doc-text",
+    params: { text: "doc-text", doc_type: "doc-type", focus: "doc-focus" },
+  },
 });
 
 function esc(s) {
