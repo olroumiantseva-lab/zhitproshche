@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Подтверждение оплаты · ЖИТЬ ПРОЩЕ</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-4">
+</head>
+<body>
+<main style="max-width:620px;margin:72px auto;padding:0 20px;text-align:center">
+  <h1>Проверяем оплату и открываем доступ…</h1>
+  <p>Если страница не открылась автоматически, <a id="fallback-link" href="/podpiska/?status=success">нажмите сюда</a>.</p>
+</main>
+<script>
+(() => {
+  const qs = new URLSearchParams(window.location.search);
+  qs.set("status", "success");
+  const target = "/podpiska/?" + qs.toString();
+  const link = document.getElementById("fallback-link");
+  if (link) link.href = target;
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
