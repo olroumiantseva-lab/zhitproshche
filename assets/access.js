@@ -39,14 +39,24 @@
     return base.replace(/\/+$/, "") + "/" + String(path || "").replace(/^\/+/, "");
   }
 
-  async function fetchAccessStatus(invId = 0) {
+  async function fetchAccessStatus(invId = 0, confirm = null) {
     const token = getAccessToken();
     if (!token && !invId) return null;
     try {
       const headers = { "Content-Type": "text/plain;charset=UTF-8" };
       if (token) headers["x-access-token"] = token;
       const body = invId
-        ? { inv_id: Number(invId), anonymous_id: getAnonymousId() }
+        ? {
+            inv_id: Number(invId),
+            anonymous_id: getAnonymousId(),
+            ...(confirm && confirm.out_sum && confirm.signature_value
+              ? {
+                  out_sum: confirm.out_sum,
+                  signature_value: confirm.signature_value,
+                  shp_params: confirm.shp_params || {},
+                }
+              : {}),
+          }
         : { token };
       const r = await fetch(apiEndpoint("access-status"), {
         method: "POST",

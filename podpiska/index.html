@@ -119,10 +119,10 @@
     setBannerNodes(kind, nodes);
   }
 
-  async function pollOrderPaid(invId) {
+  async function pollOrderPaid(invId, confirm = null) {
     showMessage("", "Проверяем подтверждение оплаты от Robokassa…", "");
     for (let i = 0; i < 12; i++) {
-      const data = await window.ZHITPRO_ACCESS.fetchAccessStatus(invId);
+      const data = await window.ZHITPRO_ACCESS.fetchAccessStatus(invId, confirm);
       if (data && data.status === "paid" && data.access_token) {
         window.ZHITPRO_ACCESS.setAccessToken(data.access_token);
         await refreshCurrentAccess();
@@ -148,14 +148,21 @@
     retryBtn.className = "secondary";
     retryBtn.textContent = "Проверить ещё раз";
     retryBtn.style.marginLeft = "10px";
-    retryBtn.addEventListener("click", () => pollOrderPaid(invId));
+    retryBtn.addEventListener("click", () => pollOrderPaid(invId, confirm));
     setBannerNodes("err", [strong, document.createTextNode(" Если деньги списались, нажмите проверку: "), retryBtn]);
   }
 
   const payStatus = qs.get("status");
   const invId = qs.get("InvId") || qs.get("inv_id");
   if (payStatus === "success" && invId) {
-    pollOrderPaid(invId);
+    const shpParams = {};
+    for (const [k, v] of qs.entries()) {
+      if (k.startsWith("Shp_")) shpParams[k] = v;
+    }
+    const confirm = qs.get("OutSum") && qs.get("SignatureValue")
+      ? { out_sum: qs.get("OutSum"), signature_value: qs.get("SignatureValue"), shp_params: shpParams }
+      : null;
+    pollOrderPaid(invId, confirm);
   } else if (payStatus === "fail") {
     showMessage("err", "Оплата отменена или не завершилась.", "Деньги не списаны. Вы можете выбрать вариант ниже.");
   }
