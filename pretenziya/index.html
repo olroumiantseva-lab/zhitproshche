@@ -96,6 +96,8 @@
       </article>
     </div>
     <nav class="guide-links" aria-label="Полезные разделы">
+      <a href="/pretenziya-v-upravlyayushchuyu-kompaniyu/">Претензия в управляющую компанию по ЖКХ</a>
+      <a href="/pretenziya-na-vozvrat-tovara/">Претензия на возврат товара в магазин</a>
       <a href="/dogovor/">Проверить договор перед подписью</a>
       <a href="/otvetit/">Подобрать ответ в споре</a>
       <a href="/esche/">Все инструменты и чек-листы</a>
@@ -119,6 +121,11 @@ const tool = window.ZHITPRO_ACCESS.createToolController({
   fromSlug: "pretenziya",
   returnPath: "/pretenziya/",
   submitBtnText: "Подготовить претензию →",
+  prefill: {
+    storageKey: "zhitpro_claim_prefill",
+    textFieldId: "claim-situation",
+    params: { situation: "claim-situation", text: "claim-situation", target: "claim-target", demand: "claim-demand" },
+  },
 });
 
 function esc(s) {
