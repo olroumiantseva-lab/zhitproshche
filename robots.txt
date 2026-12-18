@@ -4,5 +4,7 @@ Disallow: /node_modules/
 Disallow: /e2e/
 Disallow: /playwright-report/
 Disallow: /test-results/
+Disallow: /tests/
+Disallow: /cloudflare-food/
 
 Sitemap: https://zhitproshche.ru/sitemap.xml
