@@ -21,8 +21,10 @@ jobs:
       - name: Unit tests (mock API, no secrets)
         run: node --test tests/*.test.cjs
       - name: Install Playwright from declared dev dependencies
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: |
+          if [ -d node_modules ]; then mv node_modules "$RUNNER_TEMP/checked-in-node_modules"; fi
+          npm install --ignore-scripts --no-audit --no-fund
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium
       - name: Test all routes and interaction scenarios in local browser
-        run: npx playwright test --reporter=list --workers=2
+        run: node node_modules/@playwright/test/cli.js test --reporter=list --workers=2
