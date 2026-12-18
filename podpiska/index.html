@@ -7,61 +7,48 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="description" content="Разовый запрос за 99 ₽ без подписки и привязки карты или полный доступ на 30 дней за 990 ₽ ко всем инструментам ЖИТЬ ПРОЩЕ.">
   <link rel="canonical" href="https://zhitproshche.ru/podpiska/">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
+  
   <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
-  <style>
-    .pricing-wrap{max-width:860px;margin:48px auto 80px;padding:0 20px}
-    .pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
-    .plan-card{background:var(--card,#fff);border:1px solid var(--line,#e5e0d8);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px}
-    .plan-card.is-featured{border:2px solid var(--green,#3f6f45)}
-    .plan-price{font-size:38px;font-weight:800;line-height:1.1;margin:0}
-    .plan-price span{font-size:17px;font-weight:500;color:var(--muted,#666)}
-    .plan-card ul{margin:0;padding-left:18px;line-height:1.6}
-    .plan-card button{margin-top:auto;cursor:pointer}
-    .pay-banner{padding:20px 22px;border-radius:18px;border:1px solid var(--line,#e5e0d8);background:var(--card,#fff);margin:20px 0}
-    .pay-banner.is-ok{border-color:var(--green,#3f6f45);background:#f5f8f2}
-    .pay-banner.is-err{border-color:#c64b3d;background:#fdf4f3}
-    @media (max-width:720px){.pricing-grid{grid-template-columns:1fr}}
-  </style>
-</head>
-<body>
+  
+<link rel="stylesheet" href="/assets/css/tokens.css?v=20261218-v2"><link rel="stylesheet" href="/assets/css/base.css?v=20261218-v2"><link rel="stylesheet" href="/assets/css/layout.css?v=20261218-v2"><link rel="stylesheet" href="/assets/css/components.css?v=20261218-v2"><link rel="stylesheet" href="/assets/css/responsive.css?v=20261218-v2"><link rel="stylesheet" href="/assets/css/pages.css?v=20261218-v2"><link rel="stylesheet" href="/assets/css/production.css?v=20261218-v2"><link rel="stylesheet" href="/assets/css/rollout.css?v=20261218-v2"><script src="/assets/js/rollout-controls.js?v=20261218-v2" defer></script></head>
+<body class="zp-v2">
 <noscript><div><img src="https://mc.yandex.ru/watch/113177540" style="position:absolute;left:-9999px" alt=""></div></noscript>
-<header class="site-header"><a class="brand brand-wordmark" href="/" aria-label="Жить проще — на главную"><span class="brand-dot" aria-hidden="true">Ж</span><span>Жить <em>проще</em></span></a><nav class="nav-capsule" aria-label="Основная навигация"><a href="/prigotovit/">Приготовить</a><a href="/otvetit/">Ответить</a><a href="/podarit/">Подарить</a><a href="/vybrat/">Выбрать</a><a href="/esche/">Ещё</a></nav><a class="header-cta" href="/podpiska/">Доступ · 99 ₽</a></header>
-<main class="pricing-wrap">
+<a class="zp-skip" href="#main">К содержанию</a><header class="zp-header"><div class="zp-container zp-header-inner"><a class="zp-brand" href="/" aria-label="Жить проще — на главную"><span class="zp-brand-mark" aria-hidden="true">Ж</span><span>Жить <em style="font-style:normal;color:var(--zp-green)">проще</em></span></a><nav class="zp-nav" aria-label="Основная навигация"><a href="/prigotovit/">Приготовить</a><a href="/otvetit/">Ответить</a><a href="/podarit/">Подарить</a><a href="/vybrat/">Выбрать</a><a href="/esche/">Ещё</a></nav><a class="zp-button zp-button-secondary zp-access-link" href="/podpiska/">Доступ · 99 ₽</a></div></header>
+<main class="pricing-wrap zp-container zp-rollout zp-stack zp-section zp-pricing" id="main">
   <p class="eyebrow">ЖИТЬ ПРОЩЕ · Оплата</p>
   <h1>Выберите удобный доступ</h1>
-  <p class="lead">Оплата проходит через Robokassa. Честный платёж без скрытых автосписаний.</p>
+  <p class="lead zp-muted">Оплата проходит через Robokassa. Честный платёж без скрытых автосписаний.</p>
 
-  <div id="pay-status-box" class="pay-banner" hidden></div>
-  <p id="current-access-note" style="color:var(--muted,#666)"></p>
+  <div id="pay-status-box" class="pay-banner zp-status" hidden></div>
+  <p id="current-access-note" class="zp-status"></p>
 
-  <section class="pricing-grid" aria-label="Тарифы">
-    <article class="plan-card is-featured" data-plan="single_99">
-      <p class="eyebrow" style="margin:0">Для одной задачи</p>
+  <section class="pricing-grid zp-section zp-stack zp-grid-2" aria-label="Тарифы">
+    <article class="plan-card is-featured zp-card zp-stack" data-plan="single_99">
+      <p class="eyebrow">Для одной задачи</p>
       <p class="plan-price">99 ₽ <span>/ 1 запрос</span></p>
       <ul>
         <li>1 полный разбор, претензия или подбор ответа</li>
         <li>Карта не привязывается, автосписаний нет</li>
         <li>Результат сразу после возврата с оплаты</li>
       </ul>
-      <button type="button" class="primary buy-btn" data-plan="single_99">Оплатить 99 ₽ через Robokassa →</button>
+      <button type="button" class="primary buy-btn zp-button zp-button-primary" data-plan="single_99">Оплатить 99 ₽ через Robokassa →</button>
     </article>
 
-    <article class="plan-card" data-plan="month_990">
-      <p class="eyebrow" style="margin:0">На весь месяц</p>
+    <article class="plan-card zp-card zp-stack" data-plan="month_990">
+      <p class="eyebrow">На весь месяц</p>
       <p class="plan-price">990 ₽ <span>/ 30 дней</span></p>
       <ul>
         <li>Доступ ко всем инструментам на 30 дней</li>
         <li>Подходит, если решаете задачи регулярно</li>
         <li>Разовое продление без скрытых списаний</li>
       </ul>
-      <button type="button" class="secondary buy-btn" data-plan="month_990">Подключить на 30 дней за 990 ₽ →</button>
+      <button type="button" class="secondary buy-btn zp-button zp-button-secondary" data-plan="month_990">Подключить на 30 дней за 990 ₽ →</button>
     </article>
   </section>
 
-  <p style="font-size:14px;color:var(--muted,#666)">Нажимая кнопку оплаты, вы соглашаетесь с условиями <a href="/oferta/">публичной оферты</a> и <a href="/politika/">политикой обработки персональных данных</a>. Карта не привязывается, скрытых списаний нет.</p>
+  <p>Нажимая кнопку оплаты, вы соглашаетесь с условиями <a href="/oferta/">публичной оферты</a> и <a href="/politika/">политикой обработки персональных данных</a>. Карта не привязывается, скрытых списаний нет.</p>
 </main>
-<footer class="site-footer"><div><b>ЖИТЬ ПРОЩЕ</b> <span>Полезные решения. Проще.</span><div style="margin-top:6px">ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800 · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a></div></div><div style="white-space:nowrap"><a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></div></footer>
+<footer class="zp-footer"><div class="zp-container"><div><b>ЖИТЬ ПРОЩЕ</b> <span>Полезные решения. Проще.</span><div style="margin-top:6px">ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800 · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a></div></div><div><a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></div></div></footer>
 
 <script src="/assets/config.js?v=20261215-4"></script>
 <script src="/assets/access.js?v=20261218-critical1"></script>
