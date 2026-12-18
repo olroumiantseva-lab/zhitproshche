@@ -28,3 +28,15 @@ jobs:
         run: node node_modules/@playwright/test/cli.js install --with-deps chromium
       - name: Test all routes and interaction scenarios in local browser
         run: node node_modules/@playwright/test/cli.js test --reporter=list --workers=2
+      - name: Capture actual desktop and mobile layouts against reference
+        run: |
+          node e2e/server.js &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ -o /dev/null && break; sleep 1; done
+          node e2e/visual-review.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-review
+          path: visual-review/
+          retention-days: 7
