@@ -1,0 +1,11 @@
+/* ЖИТЬ ПРОЩЕ 2.0 — opt-in, see DESIGN.md. */
+.zp-v2 {
+ --zp-ink:#18283e; --zp-muted:#686b64; --zp-green:#3f6f45; --zp-green-dark:#315c38;
+ --zp-paper:#fbf8f1; --zp-card:#fffdfa; --zp-border:#ded8cc; --zp-tint:#e7eee1;
+ --zp-error:#b42318; --zp-error-bg:#fff0ee; --zp-white:#fff;
+ --zp-width:1180px; --zp-gutter:24px; --zp-section:48px; --zp-gap:16px;
+ --zp-pad:24px; --zp-radius:16px; --zp-radius-large:24px; --zp-radius-control:12px;
+ --zp-control:44px; --zp-action:52px; --zp-h1:48px; --zp-h2:32px; --zp-h3:22px;
+ --zp-body:18px; --zp-control-text:16px; --zp-small:14px;
+ --zp-shadow:0 12px 32px rgb(24 40 62 / 6%);
+}
