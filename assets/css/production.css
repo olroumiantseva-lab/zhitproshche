@@ -41,3 +41,9 @@
  .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a{grid-column:span 2}
  .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a:nth-last-child(-n+2){grid-column:span 3}
 }
+
+/* Footer on phones: legal/contact information and links never compete for width. */
+@media(max-width:640px){
+ .zp-v2 .zp-footer .zp-container{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+ .zp-v2 .zp-footer .zp-container>div:first-child,.zp-v2 .zp-footer .zp-container>div:last-child{flex:none;width:100%;min-width:0}
+}

@@ -52,6 +52,7 @@ test('visual acceptance: navigation, illustrated catalog and free plan',async({p
     const rows=await page.locator('.zp-nav a').evaluateAll(as=>[...new Set(as.map(a=>Math.round(a.getBoundingClientRect().top)))].length);
     if(width>=375 && width<=640) expect(rows).toBe(1);
     if(width===320) expect(rows).toBe(2);
+    if(width<=640) expect(await page.locator('.zp-footer .zp-container').evaluate(el=>getComputedStyle(el).flexDirection)).toBe('column');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   }
   await page.goto('/otvetit/');
