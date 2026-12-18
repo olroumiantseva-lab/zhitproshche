@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://zhitproshche.ru/proverit-dogovor-arendy-kvartiry/">
   <link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
   <link rel="stylesheet" href="/assets/guide-blocks.css">
-  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://zhitproshche.ru/"},{"@type":"ListItem","position":2,"name":"Проверить договор","item":"https://zhitproshche.ru/dogovor/"},{"@type":"ListItem","position":3,"name":"Договор аренды квартиры","item":"https://zhitproshche.ru/proverit-dogovor-arendy-kvartiry/"}]},{"@type":"WebPage","@id":"https://zhitproshche.ru/proverit-dogovor-arendy-kvartiry/#webpage","url":"https://zhitproshche.ru/proverit-dogovor-arendy-kvartiry/","name":"Проверка договора аренды квартиры перед подписью","description":"Какие пункты проверить в договоре найма жилья, чтобы не потерять залог и не переплатить за чужой ремонт.","inLanguage":"ru","isPartOf":{"@id":"https://zhitproshche.ru/#website"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как проверить, что квартиру сдаёт реальный собственник?","acceptedAnswer":{"@type":"Answer","text":"Сверьте паспорт владельца со свежей выпиской из ЕГРН. Если собственников несколько, нужно письменное согласие каждого или нотариальная доверенность на подписание договора."}},{"@type":"Question","name":"На каких условиях возвращается залог при съезде?","acceptedAnswer":{"@type":"Answer","text":"В договоре нужно чётко прописать срок возврата (обычно в день выезда или в течение 3-5 дней), перечень оснований для удержания и исключить удержание за естественный износ квартиры."}},{"@type":"Question","name":"Могут ли поднять арендную плату через месяц после заселения?","acceptedAnswer":{"@type":"Answer","text":"Если в тексте нет запрета на одностороннее изменение цены или есть право пересматривать ставку по желанию наймодателя, риск есть. Фиксируйте ставку на весь срок договора или не чаще 1 раза в год."}}]}]}</script>
 </head>
 <body>
@@ -102,8 +102,8 @@ document.getElementById("seo-rent-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = ta.value.trim();
   if (!v) return;
-  try { sessionStorage.setItem("zhitpro_contract_prefill", v); } catch {}
-  location.href = "/dogovor/?doc_type=" + encodeURIComponent("Договор аренды жилья") + "&text=" + encodeURIComponent(v);
+  try { sessionStorage.setItem("zhitpro_contract_prefill", JSON.stringify({ text: v, expires: Date.now() + 120000 })); } catch { alert("Не удалось перенести текст. Скопируйте его и откройте инструмент вручную."); return; }
+  location.href = "/dogovor/?doc_type=" + encodeURIComponent("Договор аренды жилья");
 });
 </script>
 </body>

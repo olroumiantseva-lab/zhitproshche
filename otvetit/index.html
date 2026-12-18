@@ -6,7 +6,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Вставьте сообщение или опишите ситуацию — подберём три варианта ответа с учётом ваших обстоятельств, цели и нужного тона.">
 <link rel="canonical" href="https://zhitproshche.ru/otvetit/"><link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
-<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
 
 <style id="seo-writer-draft-styles">
 /* SEO Writer: дополнительный информационный раздел */
@@ -103,7 +103,7 @@
 <main class="answer-page">
 <section class="answer-hero"><div><p class="eyebrow">Проще ответить</p><h1>Не знаете,<br>что ответить?</h1><p class="lead">Вставьте сообщение — предложим три варианта ответа с учётом ситуации, ваших отношений и того, чего вы хотите добиться.</p></div><div class="answer-hero-art" role="img" aria-label="Женщина читает сообщение на телефоне"></div></section>
 <section class="answer-generator">
-<form id="answer-form">
+<form id="answer-form" autocomplete="off" class="ym-disable-keys">
 <label class="input-label" for="incoming">Что вам написали?</label>
 <textarea id="incoming" maxlength="2000" placeholder="Вставьте сообщение или опишите ситуацию"></textarea>
 <div class="answer-options">
@@ -163,7 +163,7 @@
 </main>
 <footer class="site-footer"><div><b>ЖИТЬ ПРОЩЕ</b> <span>Полезные решения. Проще.</span><div style="margin-top:6px">ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800 · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a></div></div><div style="white-space:nowrap"><a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></div></footer>
 <script src="/assets/config.js?v=20261215-2"></script>
-<script src="/assets/access.js?v=20261215-2"></script>
+<script src="/assets/access.js?v=20261218-critical1"></script>
 <script>
 const form=document.getElementById('answer-form'),results=document.getElementById('answer-results'),statusEl=document.getElementById('answer-status');
 const tool=window.ZHITPRO_ACCESS.createToolController({
@@ -187,6 +187,7 @@ form.addEventListener('submit',async function(e){
  const message=document.getElementById('incoming').value.trim();
  if(!message){statusEl.textContent='Вставьте сообщение или опишите ситуацию.';return;}
  const btn=form.querySelector('.answer-submit');
+ if (btn.disabled) return;
  btn.disabled=true;btn.textContent='Подбираем варианты…';statusEl.textContent='';results.hidden=true;
  try{
   const res=await tool.request('answer',{
@@ -203,9 +204,9 @@ form.addEventListener('submit',async function(e){
   results.querySelectorAll('.copy-answer').forEach(function(b){b.addEventListener('click',function(){window.ZHITPRO_ACCESS.copyTextSafe(data.answers[Number(b.dataset.i)].text,b,'Скопировать');});});
   window.ZHITPRO_ACCESS.reachMetric('answers_generated');
   results.scrollIntoView({behavior:'smooth',block:'start'});
- }catch(err){statusEl.textContent='Не получилось подобрать ответы. Попробуйте ещё раз.';}
+ }catch(err){statusEl.textContent=window.ZHITPRO_ACCESS.errorMessage(err, 'Не получилось подобрать ответы. Попробуйте ещё раз.');}
  finally{btn.disabled=false;btn.textContent='Предложить ответы →';}
 });
-document.querySelectorAll('.answer-example').forEach(function(card){card.addEventListener('click',function(){document.getElementById('incoming').value=card.dataset.text;tool.saveDraft();document.getElementById('incoming').focus();document.querySelector('.answer-generator').scrollIntoView({behavior:'smooth',block:'start'});});});
+document.querySelectorAll('.answer-example').forEach(function(card,i){window.ZHITPRO_ACCESS.activateCard(card,function(){if(form.querySelector('.answer-submit').disabled)return;document.getElementById('relation').value=['По работе','Знакомому','Знакомому','Другое'][i];document.getElementById('goal').value=['Отказать','Отказать','Договориться','Объяснить'][i];document.getElementById('tone').value='Спокойно';document.getElementById('incoming').value=card.dataset.text;tool.saveDraft();document.getElementById('incoming').focus();document.querySelector('.answer-generator').scrollIntoView({behavior:'smooth',block:'start'});});});
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 </script></body></html>

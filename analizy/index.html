@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://zhitproshche.ru/analizy/">
   <link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
   <link rel="stylesheet" href="/assets/guide-blocks.css">
-  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhitproshche.ru/analizy/#webpage","url":"https://zhitproshche.ru/analizy/","name":"Расшифровка анализов и медицинских документов простыми словами","description":"Понятный разбор результатов анализов крови, мочи и медицинских выписок без диагнозов и паники, с вопросами для врача.","inLanguage":"ru","isPartOf":{"@id":"https://zhitproshche.ru/#website"},"mainEntity":{"@id":"https://zhitproshche.ru/analizy/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://zhitproshche.ru/analizy/#app","name":"Расшифровка анализов и меддокументов","url":"https://zhitproshche.ru/analizy/","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Разбор бланка анализов или выписки на простом русском языке по фото или тексту с готовым списком вопросов на приём к врачу.","featureList":["Загрузка фото бланка или вставка текста","Объяснение отклонений простыми словами","Список из 5 вопросов врачу"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Безопасно ли загружать фото бланка?","acceptedAnswer":{"@type":"Answer","text":"Перед загрузкой обрежьте или замажьте ФИО, дату рождения и номер полиса. Фото сжимается в браузере, передаётся на разбор и не сохраняется на сервере."}},{"@type":"Question","name":"Ставит ли сервис диагноз или назначает лечение?","acceptedAnswer":{"@type":"Answer","text":"Нет. Сервис переводит медицинские показатели на понятный язык и готовит вопросы к врачу, но не заменяет очную консультацию."}}]}]}</script>
   <style>
     .doc-box{background:var(--card,#fff);border:1px solid var(--line,#e5e0d8);border-radius:18px;padding:22px;margin-top:18px}
@@ -41,7 +41,7 @@
   </section>
 
   <section class="answer-generator">
-    <form id="analizy-form">
+    <form id="analizy-form" autocomplete="off" class="ym-disable-keys">
       <div class="answer-options">
         <label>Пол
           <select id="an-sex">
@@ -65,7 +65,7 @@
       </div>
 
       <div class="privacy-warn">
-        <strong>Замажьте личные данные:</strong> перед загрузкой фото уберите ФИО, дату рождения, телефон и номер полиса. Снимки не сохраняются на сервере и удаляются сразу после разбора.
+        <strong>Замажьте личные данные:</strong> перед загрузкой фото уберите ФИО, дату рождения, телефон и номер полиса. Фото передаётся на разбор и не сохраняется в черновике браузера.
       </div>
 
       <div class="photo-box">
@@ -120,7 +120,7 @@
 <footer class="site-footer"><div><b>ЖИТЬ ПРОЩЕ</b> <span>Полезные решения. Проще.</span><div style="margin-top:6px">ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800 · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a></div></div><div style="white-space:nowrap"><a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></div></footer>
 
 <script src="/assets/config.js?v=20261215-3"></script>
-<script src="/assets/access.js?v=20261217-1"></script>
+<script src="/assets/access.js?v=20261218-critical1"></script>
 <script>
 const form = document.getElementById("analizy-form");
 const results = document.getElementById("an-results");
@@ -128,7 +128,7 @@ const statusEl = document.getElementById("an-status");
 const photoInput = document.getElementById("an-photos");
 const photoListEl = document.getElementById("an-photo-list");
 const clearPhotosBtn = document.getElementById("an-clear-photos");
-let preparedImages = [];
+
 
 const tool = window.ZHITPRO_ACCESS.createToolController({
   form,
@@ -145,44 +145,22 @@ function esc(s) {
   return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-function renderPhotoChips() {
-  photoListEl.innerHTML = preparedImages
-    .map((img, i) => `<span class="photo-chip">Фото ${i + 1}: ${esc(img.name)} (${img.sizeKb} КБ)</span>`)
-    .join("");
-  clearPhotosBtn.hidden = preparedImages.length === 0;
-}
-
-photoInput.addEventListener("change", async () => {
-  const files = Array.from(photoInput.files || []).slice(0, 2);
-  if (!files.length) return;
-  statusEl.textContent = "Сжимаем фото в браузере…";
-  try {
-    preparedImages = await Promise.all(
-      files.map((f) => window.ZHITPRO_ACCESS.compressImageFile(f, { maxSide: 1600, quality: 0.85 }))
-    );
-    statusEl.textContent = (photoInput.files.length > 2) ? "Взяли первые 2 фото." : "";
-  } catch {
-    preparedImages = [];
-    statusEl.textContent = "Не удалось прочитать фото. Поддерживаются JPG, PNG и WEBP.";
-  }
-  renderPhotoChips();
-});
-
-clearPhotosBtn.addEventListener("click", () => {
-  preparedImages = [];
-  photoInput.value = "";
-  renderPhotoChips();
+const photo = window.ZHITPRO_ACCESS.createPhotoController({
+  input: photoInput, list: photoListEl, clearButton: clearPhotosBtn,
+  submitButton: form.querySelector(".answer-submit"), statusEl, form,
 });
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!photo.canSubmit() || form.querySelector(".answer-submit").disabled) return;
+  const preparedImages = photo.getImages();
   const documentText = document.getElementById("an-text").value.trim();
   if (documentText.length < 10 && preparedImages.length === 0) {
     statusEl.textContent = "Загрузите фото бланка или вставьте текст показателей (от 10 символов).";
     return;
   }
   const btn = form.querySelector(".answer-submit");
-  btn.disabled = true;
+  photo.setSubmitting(true);
   btn.textContent = "Разбираем показатели…";
   statusEl.textContent = "";
   results.hidden = true;
@@ -200,7 +178,7 @@ form.addEventListener("submit", async (e) => {
     const devHtml = (d.deviations || []).length
       ? `<h3>Ключевые показатели и отклонения</h3>` +
         d.deviations.map((r) => {
-          const isNorm = /норм/i.test(r.status || "");
+          const isNorm = window.ZHITPRO_ACCESS.isNormalIndicator(r.status);
           return `<div class="dev-item${isNorm ? " is-normal" : ""}"><strong>${esc(r.indicator)}</strong><span class="dev-status">${esc(r.status)}</span><p style="margin:6px 0 0">${esc(r.explanation)}</p></div>`;
         }).join("")
       : "";
@@ -225,16 +203,18 @@ form.addEventListener("submit", async (e) => {
     const copyBtn = document.getElementById("an-copy-btn");
     copyBtn.addEventListener("click", () => window.ZHITPRO_ACCESS.copyTextSafe(plainCopy, copyBtn, "Скопировать памятку"));
     results.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  } catch {
-    statusEl.textContent = "Не удалось разобрать документ. Проверьте текст или чёткость фото и попробуйте ещё раз.";
+  } catch (err) {
+    statusEl.textContent = window.ZHITPRO_ACCESS.errorMessage(err, "Не удалось разобрать документ. Проверьте текст или чёткость фото и попробуйте ещё раз.");
   } finally {
-    btn.disabled = false;
+    photo.setSubmitting(false);
     btn.textContent = "Расшифровать анализы →";
   }
 });
 
 document.querySelectorAll(".answer-example").forEach((card) => {
-  card.addEventListener("click", () => {
+  window.ZHITPRO_ACCESS.activateCard(card, () => {
+    if (!photo.canSubmit() || form.querySelector(".answer-submit").disabled) return;
+    photo.clear();
     document.getElementById("an-text").value = card.dataset.text || "";
     tool.saveDraft();
     document.getElementById("an-text").focus();

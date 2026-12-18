@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://zhitproshche.ru/pismo/">
   <link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
   <link rel="stylesheet" href="/assets/guide-blocks.css">
-  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhitproshche.ru/pismo/#webpage","url":"https://zhitproshche.ru/pismo/","name":"Разбор официального письма простыми словами","description":"Перевод требований налоговой, приставов, ГИБДД, УК и банков на понятный русский язык: сроки, риски и черновик ответа.","inLanguage":"ru","isPartOf":{"@id":"https://zhitproshche.ru/#website"},"mainEntity":{"@id":"https://zhitproshche.ru/pismo/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://zhitproshche.ru/pismo/#app","name":"Разбор официального письма","url":"https://zhitproshche.ru/pismo/","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Разбор официального письма или требования по фото или тексту: суть, сроки, последствия и заготовка ответа.","featureList":["Перевод канцелярита на простой язык","Выделение сроков и рисков","Черновик пояснения или ответа"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Нужно ли скрывать ФИО, ИНН и паспортные данные?","acceptedAnswer":{"@type":"Answer","text":"Да, перед загрузкой фото или вставкой текста уберите ФИО, ИНН, номер паспорта и счетов. Документы не сохраняются на сервере."}},{"@type":"Question","name":"Заменяет ли разбор юриста?","acceptedAnswer":{"@type":"Answer","text":"Нет, это понятная памятка и черновик ответа. При крупных суммах, судах или проверках бизнеса покажите итог профильному юристу или бухгалтеру."}}]}]}</script>
   <style>
     .doc-box{background:var(--card,#fff);border:1px solid var(--line,#e5e0d8);border-radius:18px;padding:22px;margin-top:18px}
@@ -40,7 +40,7 @@
   </section>
 
   <section class="answer-generator">
-    <form id="pismo-form">
+    <form id="pismo-form" autocomplete="off" class="ym-disable-keys">
       <div class="answer-options">
         <label>От кого пришло письмо?
           <select id="pi-sender">
@@ -57,7 +57,7 @@
       </div>
 
       <div class="privacy-warn">
-        <strong>Замажьте личные данные:</strong> перед загрузкой фото уберите ФИО, ИНН, паспорт, адрес и номера счетов. Снимки не сохраняются на сервере.
+        <strong>Замажьте личные данные:</strong> перед загрузкой фото уберите ФИО, ИНН, паспорт, адрес и номера счетов. Фото передаётся на разбор и не сохраняется в черновике браузера.
       </div>
 
       <div class="photo-box">
@@ -112,7 +112,7 @@
 <footer class="site-footer"><div><b>ЖИТЬ ПРОЩЕ</b> <span>Полезные решения. Проще.</span><div style="margin-top:6px">ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800 · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a></div></div><div style="white-space:nowrap"><a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></div></footer>
 
 <script src="/assets/config.js?v=20261215-3"></script>
-<script src="/assets/access.js?v=20261217-2"></script>
+<script src="/assets/access.js?v=20261218-critical1"></script>
 <script>
 const form = document.getElementById("pismo-form");
 const results = document.getElementById("pi-results");
@@ -120,7 +120,7 @@ const statusEl = document.getElementById("pi-status");
 const photoInput = document.getElementById("pi-photos");
 const photoListEl = document.getElementById("pi-photo-list");
 const clearPhotosBtn = document.getElementById("pi-clear-photos");
-let preparedImages = [];
+
 
 const tool = window.ZHITPRO_ACCESS.createToolController({
   form,
@@ -137,44 +137,22 @@ function esc(s) {
   return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-function renderPhotoChips() {
-  photoListEl.innerHTML = preparedImages
-    .map((img, i) => `<span class="photo-chip">Фото ${i + 1}: ${esc(img.name)} (${img.sizeKb} КБ)</span>`)
-    .join("");
-  clearPhotosBtn.hidden = preparedImages.length === 0;
-}
-
-photoInput.addEventListener("change", async () => {
-  const files = Array.from(photoInput.files || []).slice(0, 2);
-  if (!files.length) return;
-  statusEl.textContent = "Сжимаем фото в браузере…";
-  try {
-    preparedImages = await Promise.all(
-      files.map((f) => window.ZHITPRO_ACCESS.compressImageFile(f, { maxSide: 1600, quality: 0.85 }))
-    );
-    statusEl.textContent = (photoInput.files.length > 2) ? "Взяли первые 2 фото." : "";
-  } catch {
-    preparedImages = [];
-    statusEl.textContent = "Не удалось прочитать фото. Поддерживаются JPG, PNG и WEBP.";
-  }
-  renderPhotoChips();
-});
-
-clearPhotosBtn.addEventListener("click", () => {
-  preparedImages = [];
-  photoInput.value = "";
-  renderPhotoChips();
+const photo = window.ZHITPRO_ACCESS.createPhotoController({
+  input: photoInput, list: photoListEl, clearButton: clearPhotosBtn,
+  submitButton: form.querySelector(".answer-submit"), statusEl, form,
 });
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (!photo.canSubmit() || form.querySelector(".answer-submit").disabled) return;
+  const preparedImages = photo.getImages();
   const documentText = document.getElementById("pi-text").value.trim();
   if (documentText.length < 10 && preparedImages.length === 0) {
     statusEl.textContent = "Загрузите фото письма или вставьте текст документа (от 10 символов).";
     return;
   }
   const btn = form.querySelector(".answer-submit");
-  btn.disabled = true;
+  photo.setSubmitting(true);
   btn.textContent = "Переводим на простой язык…";
   statusEl.textContent = "";
   results.hidden = true;
@@ -208,16 +186,20 @@ form.addEventListener("submit", async (e) => {
     const copyBtn = document.getElementById("pi-copy-btn");
     copyBtn.addEventListener("click", () => window.ZHITPRO_ACCESS.copyTextSafe(d.reply_draft || "", copyBtn, "Скопировать черновик"));
     results.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  } catch {
-    statusEl.textContent = "Не удалось разобрать письмо. Проверьте текст или чёткость фото и попробуйте ещё раз.";
+  } catch (err) {
+    statusEl.textContent = window.ZHITPRO_ACCESS.errorMessage(err, "Не удалось разобрать письмо. Проверьте текст или чёткость фото и попробуйте ещё раз.");
   } finally {
-    btn.disabled = false;
+    photo.setSubmitting(false);
     btn.textContent = "Разобрать письмо →";
   }
 });
 
-document.querySelectorAll(".answer-example").forEach((card) => {
-  card.addEventListener("click", () => {
+document.querySelectorAll(".answer-example").forEach((card, i) => {
+  window.ZHITPRO_ACCESS.activateCard(card, () => {
+    if (form.querySelector(".answer-submit").disabled) return;
+    document.getElementById("pi-sender").value = ["Налоговая (ФНС)", "Приставы (ФССП)"][i];
+    if (!photo.canSubmit() || form.querySelector(".answer-submit").disabled) return;
+    photo.clear();
     document.getElementById("pi-text").value = card.dataset.text || "";
     tool.saveDraft();
     document.getElementById("pi-text").focus();

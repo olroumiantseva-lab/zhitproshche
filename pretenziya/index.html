@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://zhitproshche.ru/pretenziya/">
   <link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
   <link rel="stylesheet" href="/assets/guide-blocks.css">
-  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhitproshche.ru/pretenziya/#webpage","url":"https://zhitproshche.ru/pretenziya/","name":"Составить досудебную претензию онлайн","description":"Инструмент подготовки черновика досудебной претензии в УК, магазин, сервис или банк с подсказками по вручению.","inLanguage":"ru","isPartOf":{"@id":"https://zhitproshche.ru/#website"},"mainEntity":{"@id":"https://zhitproshche.ru/pretenziya/#app"},"dateModified":"2026-12-15"},{"@type":"WebApplication","@id":"https://zhitproshche.ru/pretenziya/#app","name":"Конструктор досудебной претензии","url":"https://zhitproshche.ru/pretenziya/","inLanguage":"ru","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Подготовка структурированного черновика претензии по ситуации пользователя без сложных юридических формулировок.","featureList":["Выбор адресата и требования","Готовый текст претензии с заглушками для реквизитов","Пошаговый чек-лист вручения"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно ли сразу отправить готовую претензию?","acceptedAnswer":{"@type":"Answer","text":"Сервис готовит структурированный черновик и ориентиры по практике. Перед отправкой подставьте точные ФИО, адрес, даты, суммы и номера договоров."}},{"@type":"Question","name":"Как правильно вручить претензию, чтобы её не проигнорировали?","acceptedAnswer":{"@type":"Answer","text":"Передайте два экземпляра под отметку о принятии или отправьте заказным письмом с описью вложения и сохраните квитанцию."}}]}]}</script>
   <style>
     .doc-box{background:var(--card,#fff);border:1px solid var(--line,#e5e0d8);border-radius:18px;padding:22px;margin-top:18px}
@@ -31,7 +31,7 @@
   </section>
 
   <section class="answer-generator">
-    <form id="claim-form">
+    <form id="claim-form" autocomplete="off" class="ym-disable-keys">
       <div class="answer-options">
         <label>Кому претензия?
           <select id="claim-target">
@@ -106,7 +106,7 @@
 <footer class="site-footer"><div><b>ЖИТЬ ПРОЩЕ</b> <span>Полезные решения. Проще.</span><div style="margin-top:6px">ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800 · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a></div></div><div style="white-space:nowrap"><a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></div></footer>
 
 <script src="/assets/config.js?v=20261215-3"></script>
-<script src="/assets/access.js?v=20261215-3"></script>
+<script src="/assets/access.js?v=20261218-critical1"></script>
 <script>
 const form = document.getElementById("claim-form");
 const results = document.getElementById("claim-results");
@@ -139,6 +139,7 @@ form.addEventListener("submit", async (e) => {
     return;
   }
   const btn = form.querySelector(".answer-submit");
+  if (btn.disabled) return;
   btn.disabled = true;
   btn.textContent = "Готовим черновик…";
   statusEl.textContent = "";
@@ -169,16 +170,19 @@ form.addEventListener("submit", async (e) => {
     });
     window.ZHITPRO_ACCESS.reachMetric("claim_generated");
     results.scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch {
-    statusEl.textContent = "Не получилось составить претензию. Попробуйте ещё раз.";
+  } catch (err) {
+    statusEl.textContent = window.ZHITPRO_ACCESS.errorMessage(err, "Не получилось составить претензию. Попробуйте ещё раз.");
   } finally {
     btn.disabled = false;
     btn.textContent = "Подготовить претензию →";
   }
 });
 
-document.querySelectorAll(".answer-example").forEach((card) => {
-  card.addEventListener("click", () => {
+document.querySelectorAll(".answer-example").forEach((card, i) => {
+  window.ZHITPRO_ACCESS.activateCard(card, () => {
+    if (form.querySelector(".answer-submit").disabled) return;
+    document.getElementById("claim-target").value = ["Управляющая компания / ЖЭК", "Услуги / ремонт / доставка", "Магазин / маркетплейс", "Банк / страховая"][i];
+    document.getElementById("claim-demand").value = ["Сделать перерасчёт / устранить нарушение", "Вернуть деньги", "Вернуть деньги", "Вернуть деньги"][i];
     document.getElementById("claim-situation").value = card.dataset.text;
     tool.saveDraft();
     document.getElementById("claim-situation").focus();

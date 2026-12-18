@@ -5,7 +5,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Расскажите, кому выбираете подарок, по какому поводу и на какой бюджет. Предложим несколько подходящих идей.">
 <link rel="canonical" href="https://zhitproshche.ru/podarit/"><link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
-<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
   <link rel="stylesheet" href="/assets/guide-blocks.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://zhitproshche.ru/podarit/#webpage","url":"https://zhitproshche.ru/podarit/","name":"Подбор идей подарков","description":"Опишите человека, выберите повод, бюджет и тип подарка. Сервис предложит идеи и объяснит, чем они подходят получателю.","inLanguage":"ru","isPartOf":{"@id":"https://zhitproshche.ru/#website"},"mainEntity":{"@id":"https://zhitproshche.ru/podarit/#app"},"dateModified":"2026-12-07"},{"@type":"WebApplication","@id":"https://zhitproshche.ru/podarit/#app","name":"Подбор идей подарков","url":"https://zhitproshche.ru/podarit/","inLanguage":"ru","applicationCategory":"LifestyleApplication","operatingSystem":"Any","description":"Опишите человека, выберите повод, бюджет и тип подарка. Сервис предложит идеи и объяснит, чем они подходят получателю.","featureList":["Подбор по получателю, поводу и бюджету","Выбор типа подарка","Краткое объяснение каждой идеи"]}]}</script>
 </head><body>
@@ -13,7 +13,7 @@
 <header class="site-header"><a class="brand brand-wordmark" href="/" aria-label="Жить проще — на главную"><span class="brand-dot" aria-hidden="true">Ж</span><span>Жить <em>проще</em></span></a><nav class="nav-capsule" aria-label="Основная навигация"><a href="/prigotovit/">Приготовить</a><a href="/otvetit/">Ответить</a><a class="current" href="/podarit/" aria-current="page">Подарить</a><a href="/vybrat/">Выбрать</a><a href="/esche/">Ещё</a></nav><a class="header-cta" href="/podpiska/">Доступ · 99 ₽</a></header>
 <main class="gift-page">
 <section class="gift-hero"><div><p class="eyebrow">Проще подарить</p><h1>Что подарить,<br>чтобы понравилось?</h1><p class="lead">Расскажите, кому выбираете подарок, по какому поводу и на какой бюджет. Подберём идеи, которые подходят именно к вашей ситуации.</p></div><div class="gift-hero-art" role="img" aria-label="Красиво упакованный подарок и цветы"></div></section>
-<section class="gift-generator"><form id="gift-form">
+<section class="gift-generator"><form id="gift-form" autocomplete="off" class="ym-disable-keys">
 <label class="input-label" for="gift-person">Кому выбираете подарок?</label>
 <input id="gift-person" maxlength="300" placeholder="Например: маме, 58 лет, любит сад и путешествия">
 <div class="gift-options">
@@ -41,7 +41,7 @@
 </main>
 <footer class="site-footer"><div><b>ЖИТЬ ПРОЩЕ</b> <span>Полезные решения. Проще.</span><div style="margin-top:6px">ИП Румянцев Сергей Сергеевич · ИНН 402807838797 · ОГРНИП 325400000062800 · <a href="tel:+79950572545">+7 995 057-25-45</a> · <a href="mailto:svroumiantsev@gmail.com">svroumiantsev@gmail.com</a></div></div><div style="white-space:nowrap"><a href="/podpiska/">Доступ</a> · <a href="/oferta/">Оферта</a> · <a href="/politika/">Политика данных</a></div></footer>
 <script src="/assets/config.js?v=20261215-2"></script>
-<script src="/assets/access.js?v=20261215-2"></script>
+<script src="/assets/access.js?v=20261218-critical1"></script>
 <script>
 const giftForm=document.getElementById('gift-form'),giftResults=document.getElementById('gift-results'),giftStatus=document.getElementById('gift-status');
 const giftTool=window.ZHITPRO_ACCESS.createToolController({
@@ -57,7 +57,7 @@ const giftTool=window.ZHITPRO_ACCESS.createToolController({
 giftForm.addEventListener('submit',async function(e){
  e.preventDefault();const person=document.getElementById('gift-person').value.trim();
  if(!person){giftStatus.textContent='Расскажите, кому выбираете подарок.';return}
- const btn=giftForm.querySelector('.gift-submit');btn.disabled=true;btn.textContent='Подбираем идеи…';giftStatus.textContent='';giftResults.hidden=true;
+ const btn=giftForm.querySelector('.gift-submit');if (btn.disabled) return;btn.disabled=true;btn.textContent='Подбираем идеи…';giftStatus.textContent='';giftResults.hidden=true;
  try{
   const res=await giftTool.request('gift',{person:person,occasion:document.getElementById('gift-occasion').value,budget:document.getElementById('gift-budget').value,kind:document.getElementById('gift-kind').value,extra:document.getElementById('gift-extra').value.trim()});
   if(res.limited)return;
@@ -65,8 +65,17 @@ giftForm.addEventListener('submit',async function(e){
   giftResults.innerHTML='<p class="eyebrow">Подобрали для вас</p><h2>5 идей подарка</h2><div class="gift-result-grid">'+data.ideas.map(function(x,i){return '<article><small>Идея '+(i+1)+'</small><h3>'+giftEsc(x.title)+'</h3><p>'+giftEsc(x.why)+'</p><div class="gift-price">'+giftEsc(x.price)+'</div><span>'+giftEsc(x.how)+'</span></article>'}).join('')+'</div>';
   giftResults.hidden=false;giftResults.scrollIntoView({behavior:'smooth',block:'start'});
   window.ZHITPRO_ACCESS.reachMetric('gifts_generated');
- }catch(err){giftStatus.textContent='Не получилось подобрать идеи. Попробуйте ещё раз.'}
+ }catch(err){giftStatus.textContent=window.ZHITPRO_ACCESS.errorMessage(err, 'Не получилось подобрать идеи. Попробуйте ещё раз.');}
  finally{btn.disabled=false;btn.textContent='Подобрать идеи →'}
+});
+document.querySelectorAll(".gift-example").forEach((card, i) => {
+  window.ZHITPRO_ACCESS.activateCard(card, () => {
+    if (giftForm.querySelector(".gift-submit").disabled) return;
+    document.getElementById("gift-person").value = ["Женщине", "Мужчине", "Хозяевам дома", "Коллеге"][i];
+    document.getElementById("gift-occasion").value = i === 2 ? "В гости" : "";
+    document.getElementById("gift-person").focus();
+    giftForm.scrollIntoView({behavior: "smooth", block: "center"});
+  });
 });
 function giftEsc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 </script></body></html>

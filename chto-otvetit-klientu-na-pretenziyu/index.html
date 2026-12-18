@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://zhitproshche.ru/chto-otvetit-klientu-na-pretenziyu/">
   <link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
   <link rel="stylesheet" href="/assets/guide-blocks.css">
-  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://zhitproshche.ru/"},{"@type":"ListItem","position":2,"name":"Подобрать ответ","item":"https://zhitproshche.ru/otvetit/"},{"@type":"ListItem","position":3,"name":"Что ответить клиенту на претензию","item":"https://zhitproshche.ru/chto-otvetit-klientu-na-pretenziyu/"}]},{"@type":"WebPage","@id":"https://zhitproshche.ru/chto-otvetit-klientu-na-pretenziyu/#webpage","url":"https://zhitproshche.ru/chto-otvetit-klientu-na-pretenziyu/","name":"Что ответить недовольному клиенту в переписке","description":"Подбор спокойного делового ответа на жалобу или претензию клиента: формулировки для чата и электронной почты.","inLanguage":"ru","isPartOf":{"@id":"https://zhitproshche.ru/#website"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Как ответить клиенту на жалобу, чтобы не раздувать конфликт?","acceptedAnswer":{"@type":"Answer","text":"Начните с признания факта обращения без самобичевания, кратко перечислите проверяемые детали заказа и назовите конкретный срок или вариант решения."}},{"@type":"Question","name":"Что писать клиенту, если его требование выходит за рамки договорённости?","acceptedAnswer":{"@type":"Answer","text":"Спокойно сошлитесь на согласованный объём работ или сроки и предложите два понятных варианта: выполнить в рамках текущего договора или оформить допработы отдельно."}},{"@type":"Question","name":"Как остановить поток голосовых или грубых сообщений от клиента?","acceptedAnswer":{"@type":"Answer","text":"Вежливо переведите диалог в текстовый формат с конкретными пунктами и укажите, что ответить на вопросы сможете в рабочем тоне по сути заказа."}}]}]}</script>
 </head>
 <body>
@@ -99,8 +99,8 @@ document.getElementById("seo-client-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = ta.value.trim();
   if (!v) return;
-  try { sessionStorage.setItem("zhitpro_answer_prefill", v); } catch {}
-  location.href = "/otvetit/?relation=" + encodeURIComponent("По работе") + "&goal=" + encodeURIComponent("Договориться") + "&text=" + encodeURIComponent(v);
+  try { sessionStorage.setItem("zhitpro_answer_prefill", JSON.stringify({ text: v, expires: Date.now() + 120000 })); } catch { alert("Не удалось перенести текст. Скопируйте его и откройте инструмент вручную."); return; }
+  location.href = "/otvetit/?relation=" + encodeURIComponent("По работе") + "&goal=" + encodeURIComponent("Договориться");
 });
 </script>
 </body>

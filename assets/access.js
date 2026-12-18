@@ -14,6 +14,10 @@
     "/pismo/",
   ]);
 
+  // Remove only drafts created by previous releases, never access tokens.
+  const legacyDrafts = ["answer", "contract", "claim", "analizy", "zhkh", "pismo", "gift", "compare"];
+  try { legacyDrafts.forEach(name => localStorage.removeItem("zhitpro_" + name + "_draft_v1")); } catch {}
+
   function getAnonymousId() {
     let id = localStorage.getItem(ANON_KEY);
     if (!id) {
@@ -42,6 +46,55 @@
     return base.replace(/\/+$/, "") + "/" + String(path || "").replace(/^\/+/, "");
   }
 
+  function userError(message, code) {
+    return Object.assign(new Error(message), { userMessage: message, code });
+  }
+
+  function errorMessage(err, fallback) {
+    return err?.userMessage || fallback;
+  }
+
+  async function fetchJson(url, options, timeoutMs = 60000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, { ...options, signal: controller.signal });
+      // Keep the timeout active while receiving the response body.
+      const raw = await response.text();
+      let data;
+      try { data = JSON.parse(raw); } catch { data = null; }
+      return { status: response.status, ok: response.ok, data };
+    } catch (err) {
+      if (controller.signal.aborted) {
+        throw userError("Сервис не ответил вовремя. Запрос мог быть обработан. Проверьте доступ перед повторной попыткой.", "timeout");
+      }
+      throw userError("Не удалось связаться с сервисом. Проверьте интернет и повторите попытку.", "network");
+    } finally { clearTimeout(timer); }
+  }
+
+  function isDailyLimit(status, data) {
+    return (status === 429 || status === 403 || status === 402 || (status >= 200 && status < 300)) && data?.error === "daily_limit";
+  }
+
+  function ensureResponse(response) {
+    if (response.status === 429) throw userError("Сервис перегружен. Попробуйте чуть позже.", "rate_limit");
+    if (response.status >= 500) throw userError("Сервис временно недоступен. Попробуйте позже.", "server");
+    if (!response.ok || !response.data || typeof response.data !== "object" || response.data.error)
+      throw userError("Не удалось получить результат. Проверьте введённые данные и попробуйте ещё раз.", "bad_response");
+    return response.data;
+  }
+
+  function hasActiveAccess(info) {
+    return info?.status === "paid" &&
+      ((info.plan === "single_99" && Number(info.credits_left) > 0) ||
+       (info.plan === "month_990" && Number(info.expires_at) > Date.now()));
+  }
+
+  function isNormalIndicator(value) {
+    return new Set(["норма", "в норме", "нормальный", "нормальное", "в пределах нормы", "normal", "within range"])
+      .has(String(value ?? "").trim().toLowerCase().replace(/\s+/g, " "));
+  }
+
   async function fetchAccessStatus(invId = 0, confirm = null) {
     const token = getAccessToken();
     if (!token && !invId) return null;
@@ -61,13 +114,13 @@
               : {}),
           }
         : { token };
-      const r = await fetch(apiEndpoint("access-status"), {
+      const r = await fetchJson(apiEndpoint("access-status"), {
         method: "POST",
         headers,
         body: JSON.stringify(body),
-      });
+      }, 12000);
       if (!r.ok) return null;
-      return await r.json();
+      return r.data;
     } catch {
       return null;
     }
@@ -116,7 +169,7 @@
     const encFrom = encodeURIComponent(fromSlug);
     box.innerHTML =
       '<p style="margin:0 0 10px;font-weight:700">Бесплатные попытки на сегодня закончились</p>' +
-      '<p style="margin:0 0 14px;color:var(--muted,#666)">Ваш текст сохранён. Выберите удобный вариант, чтобы сразу получить результат без регистрации и скрытых списаний:</p>' +
+      '<p style="margin:0 0 14px;color:var(--muted,#666)">Выберите вариант доступа. Текст и фото не сохраняются после перехода: при необходимости скопируйте текст и приложите фото заново после оплаты.</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:10px">' +
       `<a class="primary" href="/podpiska/?plan=single_99&from=${encFrom}&return=${encReturn}" style="text-decoration:none;display:inline-block;padding:12px 18px;border-radius:10px">1 разбор за 99 ₽ →</a>` +
       `<a class="secondary" href="/podpiska/?plan=month_990&from=${encFrom}&return=${encReturn}" style="text-decoration:none;display:inline-block;padding:12px 18px;border-radius:10px;color:var(--ink,#1d241f);background:var(--bg,#faf8f4);border:1px solid var(--line,#d8d1c5);font-weight:700">Доступ на 30 дней за 990 ₽</a>` +
@@ -142,37 +195,30 @@
   function createToolController({ form, fieldIds, draftKey, statusEl, noteEl, fromSlug, returnPath, submitBtnText, prefill }) {
     const paywallBox = ensurePaywallBox(form, fromSlug, returnPath);
 
-    function saveDraft() {
-      try {
-        const d = {};
-        fieldIds.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) d[id] = el.value;
-        });
-        localStorage.setItem(draftKey, JSON.stringify(d));
-      } catch {}
-    }
-
-    function loadDraft() {
-      try {
-        const raw = localStorage.getItem(draftKey);
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        fieldIds.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el && typeof d[id] === "string" && !el.value) el.value = d[id];
-        });
-      } catch {}
-    }
-
-    fieldIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.addEventListener("input", saveDraft);
-      el.addEventListener("change", saveDraft);
+    // Free text and medical/document content must not survive navigation as drafts.
+    function saveDraft() {}
+    try { localStorage.removeItem(draftKey); } catch {}
+    let pending = false;
+    const rawSubmit = form.querySelector('button[type="submit"]');
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "secondary zp-clear-form";
+    clear.textContent = "Очистить форму";
+    clear.style.cssText = "margin:8px 0;display:block";
+    rawSubmit.insertAdjacentElement("afterend", clear);
+    clear.addEventListener("click", () => {
+      if (pending) return;
+      form.reset();
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.tagName !== "SELECT") el.value = "";
+      });
+      form.dispatchEvent(new Event("zp-clear"));
+      const target = document.getElementById(({ "analizy-form": "an-results", "zhkh-form": "zh-results", "pismo-form": "pi-results", "contract-form": "doc-results" })[form.id] || form.id.replace(/-form$/, "-results"));
+      if (target) { target.hidden = true; target.replaceChildren(); }
+      paywallBox.hidden = true;
+      if (statusEl) statusEl.textContent = "Форма очищена.";
     });
-    loadDraft();
-
     function applyPrefill() {
       if (!prefill) return;
       let applied = false;
@@ -188,51 +234,74 @@
           const saved = sessionStorage.getItem(prefill.storageKey);
           if (saved) {
             sessionStorage.removeItem(prefill.storageKey);
-            if (setFieldPrefill(document.getElementById(prefill.textFieldId), saved)) applied = true;
+            try {
+              const entry = JSON.parse(saved);
+              if (entry.expires > Date.now() && typeof entry.text === "string" &&
+                  setFieldPrefill(document.getElementById(prefill.textFieldId), entry.text)) applied = true;
+            } catch {}
           }
         }
       } catch {}
-      if (applied) saveDraft();
+      try {
+        const url = new URL(location.href);
+        let cleaned = false;
+        for (const [param, elId] of Object.entries(prefill.params || {})) {
+          const field = document.getElementById(elId);
+          if (field && field.tagName !== "SELECT" && url.searchParams.has(param)) {
+            url.searchParams.delete(param); cleaned = true;
+          }
+        }
+        if (cleaned) history.replaceState(null, "", url.toString());
+      } catch {}
     }
     applyPrefill();
 
     async function refreshNote() {
-      if (!noteEl) return;
+      if (!noteEl) return null;
+      const token = getAccessToken();
       const info = await fetchAccessStatus();
-      noteEl.textContent = formatAccessLabel(info);
+      if (token && !info) {
+        noteEl.textContent = "Не удалось проверить оплаченный доступ. Повторите проверку позже.";
+      } else {
+        noteEl.textContent = formatAccessLabel(info);
+      }
+      return info;
     }
-    refreshNote();
-
-    if (new URLSearchParams(location.search).get("paid") === "1" && statusEl) {
-      statusEl.textContent = "Оплата подтверждена. Нажмите «" + submitBtnText + "», данные уже сохранены.";
-    }
+    const returningPaid = new URLSearchParams(location.search).get("paid") === "1";
+    refreshNote().then(info => {
+      if (!returningPaid || !statusEl || statusEl.textContent) return;
+      statusEl.textContent = hasActiveAccess(info)
+        ? "Оплата подтверждена. Заполните форму и нажмите «" + submitBtnText + "»."
+        : "Активный оплаченный доступ пока не подтверждён. Проверьте статус оплаты.";
+    });
 
     async function request(endpoint, payload) {
-      saveDraft();
+      if (pending) throw userError("Запрос уже выполняется. Дождитесь результата.", "busy");
+      pending = true;
+      clear.disabled = true;
       paywallBox.hidden = true;
-      const headers = { "Content-Type": "text/plain;charset=UTF-8" };
-      const token = getAccessToken();
-      if (token) headers["x-access-token"] = token;
-
-      const r = await fetch(apiEndpoint(endpoint), {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ ...payload, anonymous_id: getAnonymousId() }),
-      });
-      const data = await r.json().catch(() => ({}));
-      if (r.status === 429 || data.error === "daily_limit") {
-        reachMetric("subscription_paywall_view", { section: fromSlug });
-        paywallBox.hidden = false;
-        paywallBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        return { limited: true, data };
-      }
-      if (!r.ok) return { error: true, status: r.status, data };
-
-      if (data.access?.mode === "single_99" && Number(data.access.creditsLeft) <= 0) {
-        setAccessToken("");
-      }
-      refreshNote();
-      return { ok: true, data };
+      try {
+        const headers = { "Content-Type": "text/plain;charset=UTF-8" };
+        const token = getAccessToken();
+        if (token) headers["x-access-token"] = token;
+        const response = await fetchJson(apiEndpoint(endpoint), {
+          method: "POST", headers,
+          body: JSON.stringify({ ...payload, anonymous_id: getAnonymousId() }),
+        });
+        if (isDailyLimit(response.status, response.data)) {
+          reachMetric("subscription_paywall_view", { section: fromSlug });
+          paywallBox.hidden = false;
+          paywallBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (statusEl) statusEl.textContent = "Бесплатный лимит исчерпан.";
+          return { limited: true, data: response.data };
+        }
+        const data = ensureResponse(response);
+        if (data.access?.mode === "single_99" && Number(data.access.creditsLeft) <= 0) {
+          setAccessToken("");
+        }
+        refreshNote();
+        return { ok: true, data };
+      } finally { pending = false; clear.disabled = false; }
     }
 
     return { saveDraft, refreshNote, request };
@@ -240,34 +309,101 @@
 
   function compressImageFile(file, { maxSide = 1600, quality = 0.85 } = {}) {
     return new Promise((resolve, reject) => {
-      if (!file || !/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
-        reject(new Error("unsupported_image_type"));
-        return;
-      }
+      if (!file || !/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) return reject(new Error("unsupported_image_type"));
+      if (file.size > 15 * 1024 * 1024 || !file.size) return reject(new Error("image_size"));
       const reader = new FileReader();
-      reader.onerror = () => reject(new Error("read_failed"));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error("decode_failed"));
-        img.onload = () => {
+      const img = new Image();
+      const timer = setTimeout(() => finish(new Error("image_timeout")), 15000);
+      let done = false;
+      function finish(err, value) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reader.onload = reader.onerror = img.onload = img.onerror = null;
+        err ? reject(err) : resolve(value);
+      }
+      reader.onerror = () => finish(new Error("read_failed"));
+      img.onerror = () => finish(new Error("decode_failed"));
+      reader.onload = () => { if (!done) img.src = String(reader.result || ""); };
+      img.onload = () => {
+        try {
+          if (!img.width || !img.height || img.width * img.height > 60e6) throw new Error("image_dimensions");
           const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          const w = Math.max(1, Math.round(img.width * scale));
-          const h = Math.max(1, Math.round(img.height * scale));
           const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          if (!ctx) throw new Error("canvas_failed");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           const dataUrl = canvas.toDataURL("image/jpeg", quality);
-          resolve({
-            dataUrl,
-            name: file.name || "photo.jpg",
-            sizeKb: Math.round((dataUrl.length * 0.75) / 1024),
-          });
-        };
-        img.src = String(reader.result || "");
+          if (!dataUrl.startsWith("data:image/jpeg;base64,") || dataUrl.length > 3e6) throw new Error("encode_failed");
+          finish(null, { dataUrl, name: file.name || "photo.jpg", sizeKb: Math.round(dataUrl.length * 0.75 / 1024) });
+        } catch (err) { finish(err); }
       };
-      reader.readAsDataURL(file);
+      try { reader.readAsDataURL(file); } catch (err) { finish(err); }
+    });
+  }
+
+  function createPhotoController({ input, list, clearButton, submitButton, statusEl, form }) {
+    let images = [], generation = 0, busy = false, submitting = false;
+    function render() {
+      list.replaceChildren();
+      images.forEach((img, i) => {
+        const chip = document.createElement("span");
+        chip.className = "photo-chip";
+        chip.textContent = "Фото " + (i + 1) + ": " + img.name + " (" + img.sizeKb + " КБ)";
+        list.append(chip);
+      });
+      clearButton.hidden = !busy && !images.length;
+      clearButton.disabled = submitting;
+      input.disabled = submitting;
+      submitButton.disabled = busy || submitting;
+    }
+    function clear() {
+      if (submitting) return;
+      generation++; busy = false; images = []; input.value = "";
+      statusEl.textContent = ""; render();
+    }
+    input.addEventListener("change", async () => {
+      if (submitting) return;
+      const id = ++generation;
+      const files = Array.from(input.files || []);
+      busy = false; images = []; render();
+      if (!files.length) { statusEl.textContent = ""; return; }
+      if (files.length > 2) {
+        input.value = ""; statusEl.textContent = "Выберите не больше двух фото."; return;
+      }
+      busy = true; render(); statusEl.textContent = "Подготавливаем фото…";
+      try {
+        const prepared = await Promise.all(files.map(file => compressImageFile(file)));
+        if (id !== generation) return;
+        images = prepared; statusEl.textContent = "";
+      } catch {
+        if (id !== generation) return;
+        input.value = ""; statusEl.textContent = "Не удалось прочитать фото. Выберите JPG, PNG или WEBP до 15 МБ каждое.";
+      } finally {
+        if (id === generation) { busy = false; render(); }
+      }
+    });
+    clearButton.addEventListener("click", clear);
+    form.addEventListener("zp-clear", clear);
+    render();
+    return {
+      getImages: () => images.slice(),
+      canSubmit: () => !busy && !submitting,
+      setSubmitting: value => { submitting = value; render(); },
+      clear,
+    };
+  }
+
+  function activateCard(card, handler) {
+    card.setAttribute("role", "button");
+    card.tabIndex = 0;
+    card.style.cursor = "pointer";
+    card.addEventListener("click", handler);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); handler(); }
     });
   }
 
@@ -282,6 +418,6 @@
     reachMetric,
     copyTextSafe,
     compressImageFile,
-    createToolController,
+    createToolController, fetchJson, isDailyLimit, ensureResponse, errorMessage, isNormalIndicator, hasActiveAccess, createPhotoController, activateCard,
   };
 })();

@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://zhitproshche.ru/chto-otvetit-na-khamstvo/">
   <link rel="stylesheet" href="/assets/styles.css?v=20261217-4">
   <link rel="stylesheet" href="/assets/guide-blocks.css">
-  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+  <script type="text/javascript">(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=113177540','ym');ym(113177540,'init',{ssr:true,webvisor:false,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://zhitproshche.ru/"},{"@type":"ListItem","position":2,"name":"Подобрать ответ","item":"https://zhitproshche.ru/otvetit/"},{"@type":"ListItem","position":3,"name":"Что ответить на хамство","item":"https://zhitproshche.ru/chto-otvetit-na-khamstvo/"}]},{"@type":"WebPage","@id":"https://zhitproshche.ru/chto-otvetit-na-khamstvo/#webpage","url":"https://zhitproshche.ru/chto-otvetit-na-khamstvo/","name":"Что ответить на хамство и давление в переписке","description":"Спокойные и твёрдые формулы ответа на грубость в рабочем чате, на сервисе объявлений или в личных сообщениях.","inLanguage":"ru","isPartOf":{"@id":"https://zhitproshche.ru/#website"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Стоит ли отвечать на хамство иронией или ответной грубостью?","acceptedAnswer":{"@type":"Answer","text":"В переписке ирония и ответная резкость редко работают на вашу пользу: скриншоты сохраняются, а суть вопроса теряется. Спокойный короткий стоп-сигнал выглядит сильнее и закрывает перепалку."}},{"@type":"Question","name":"Что делать, если хамят по делу, в споре о деньгах или услуге?","acceptedAnswer":{"@type":"Answer","text":"Сделайте скриншот сообщений, переведите диалог в официальную плоскость (почта или письменная претензия) и откажитесь от неформального общения в мессенджере."}},{"@type":"Question","name":"Какой паузы достаточно перед ответом на грубое сообщение?","acceptedAnswer":{"@type":"Answer","text":"Выдержите 10-15 минут перед ответом: первая эмоциональная волна уходит, и вы отвечаете по сути, не втягиваясь в чужую провокацию."}}]}]}</script>
 </head>
 <body>
@@ -99,8 +99,8 @@ document.getElementById("seo-rude-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const v = ta.value.trim();
   if (!v) return;
-  try { sessionStorage.setItem("zhitpro_answer_prefill", v); } catch {}
-  location.href = "/otvetit/?tone=" + encodeURIComponent("Уверенно") + "&text=" + encodeURIComponent(v);
+  try { sessionStorage.setItem("zhitpro_answer_prefill", JSON.stringify({ text: v, expires: Date.now() + 120000 })); } catch { alert("Не удалось перенести текст. Скопируйте его и откройте инструмент вручную."); return; }
+  location.href = "/otvetit/?tone=" + encodeURIComponent("Уверенно");
 });
 </script>
 </body>
