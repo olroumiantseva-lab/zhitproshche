@@ -1,0 +1,34 @@
+/* Production templates — shared token-based extensions; never affects legacy routes. */
+.zp-v2 .zp-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zp-v2 .zp-card-link{grid-template-rows:auto auto 1fr auto}
+.zp-v2 .zp-card-link:not(:has(img)){grid-template-rows:auto 1fr auto}
+.zp-v2 .zp-card-link .zp-button{justify-self:start}
+.zp-v2 .zp-hero .zp-button{justify-self:start}
+.zp-v2 .zp-access-link{white-space:nowrap}
+.zp-v2 .zp-footer .zp-container>div:first-child{flex:1;min-width:0;font-size:var(--zp-small)}
+.zp-v2 .zp-footer .zp-container>div:last-child{font-size:var(--zp-small)}
+.zp-v2 .zp-footer a{overflow-wrap:anywhere}
+.zp-v2 .zp-plan-price,.zp-v2 .zp-price{font-size:var(--zp-h3);font-weight:700;color:var(--zp-green-dark)}
+.zp-v2 .zp-card ul,.zp-v2 .zp-card ol{margin:0;padding-left:1.35em}
+.zp-v2 .zp-status:empty{display:none}
+.zp-v2 :is(#food-form,#gift-form){scroll-margin-top:24px}
+.zp-v2 .zp-clear-form{display:inline-flex!important;justify-self:start;align-items:center;min-height:var(--zp-control);border:1px solid var(--zp-green);border-radius:var(--zp-radius-control);color:var(--zp-green-dark);background:var(--zp-card);font-size:var(--zp-control-text);font-weight:700;padding:10px 16px;cursor:pointer;margin:0!important}
+.zp-v2 .zp-clear-form:disabled{opacity:.55;cursor:not-allowed}
+.zp-v2 .zp-paywall-box a.primary,.zp-v2 .zp-paywall-box a.secondary{display:inline-flex!important;align-items:center;min-height:var(--zp-action);border:1px solid var(--zp-green)!important;border-radius:var(--zp-radius-control)!important;font-size:var(--zp-control-text);font-weight:700}
+.zp-v2 .zp-paywall-box a.primary{background:var(--zp-green);color:white}
+.zp-v2 .zp-paywall-box a.secondary{background:var(--zp-card)!important;color:var(--zp-green-dark)!important}
+.zp-v2 .zp-example{justify-content:flex-start;text-align:left}
+.zp-v2 .dish-meta,.zp-v2 .recipe-meta,.zp-v2 .recipe-kicker{font-size:var(--zp-small);color:var(--zp-muted)}
+.zp-v2 .recipe-meta,.zp-v2 .recipe-top,.zp-v2 .cook-fallback-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.zp-v2 .recipe-columns section,.zp-v2 .recipe-steps,.zp-v2 .leftovers,.zp-v2 .card-stock{display:grid;align-content:start;gap:12px;padding:var(--zp-pad);border:1px solid var(--zp-border);border-radius:var(--zp-radius-control)}
+.zp-v2 .card-stock{padding:12px;background:var(--zp-tint)}
+.zp-v2 .dish-card .recipe-open{align-self:end;margin-top:auto}
+.zp-v2 .recipe-ok{color:var(--zp-green-dark)}
+.zp-v2 .recipe-steps li+li{margin-top:8px}
+.zp-v2 .cook-fallback-links{margin-top:12px}
+.zp-v2 .zp-card-link span.zp-button{pointer-events:none}
+@media(min-width:901px){.zp-v2 .zp-header-inner{gap:12px}.zp-v2 .zp-nav{gap:2px}.zp-v2 .zp-nav a{padding-inline:8px}}
+@media(max-width:1050px){.zp-v2 .zp-header-inner{flex-wrap:wrap}.zp-v2 .zp-nav{width:100%;order:3}.zp-v2 .zp-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.zp-v2 .zp-grid-four{grid-template-columns:minmax(0,1fr)}.zp-v2 .zp-access-link{font-size:14px;min-height:44px;padding:8px 10px}.zp-v2 .zp-card-link .zp-button{justify-self:stretch}.zp-v2 .zp-hero .zp-button{justify-self:stretch}.zp-v2 .zp-card-link{grid-template-rows:auto}}
+.zp-v2 #tools,.zp-v2 #site-tools,.zp-v2 #gift-results,.zp-v2 #results,.zp-v2 #recipe-detail{scroll-margin-top:110px}
+@media(max-width:640px){.zp-v2 #tools,.zp-v2 #site-tools,.zp-v2 #gift-results,.zp-v2 #results,.zp-v2 #recipe-detail{scroll-margin-top:20px}}
