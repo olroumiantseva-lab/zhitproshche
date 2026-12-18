@@ -110,9 +110,5 @@
  .zp-v2 .travel-page .travel-list{grid-template-columns:1fr}
  .zp-v2 .travel-page .travel-item{break-inside:avoid}
 }
-/* A deviation or a contract risk is not necessarily a critical error. */
-.zp-v2 .zp-rollout .risk-item,.zp-v2 .zp-rollout .dev-item{background:#fff4d8}
-.zp-v2 .zp-rollout .risk-item strong,.zp-v2 .zp-rollout .dev-status{color:#6b4900}
-.zp-v2 .zp-rollout .dev-item.is-normal{background:var(--zp-tint)}
-.zp-v2 .zp-rollout .dev-item.is-normal .dev-status{color:var(--zp-green-dark)}
-@media print{.zp-v2 .food-actions,.zp-v2 .food-jump,.zp-v2 .shopping-guide,.zp-v2 .food-tool-note,.zp-v2 #shopping-to-home{display:none!important}}
+/* Illustrated catalog cards keep photos aligned and the call to action at the bottom. */
+.zp-v2 .zp-rollout .zp-catalog-card:has(img){grid-template-rows:auto auto auto 1fr auto}
