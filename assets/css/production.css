@@ -4,6 +4,8 @@
 .zp-v2 .zp-card-link:not(:has(img)){grid-template-rows:auto 1fr auto}
 .zp-v2 .zp-card-link .zp-button{justify-self:start}
 .zp-v2 .zp-hero .zp-button{justify-self:start}
+.zp-v2 main:has(form) .zp-hero{margin-block:16px 24px}
+.zp-v2 main:has(form) .zp-hero img{aspect-ratio:16/10}
 .zp-v2 .zp-access-link{white-space:nowrap}
 .zp-v2 .zp-footer .zp-container>div:first-child{flex:1;min-width:0;font-size:var(--zp-small)}
 .zp-v2 .zp-footer .zp-container>div:last-child{font-size:var(--zp-small)}
@@ -11,7 +13,7 @@
 .zp-v2 .zp-plan-price,.zp-v2 .zp-price{font-size:var(--zp-h3);font-weight:700;color:var(--zp-green-dark)}
 .zp-v2 .zp-card ul,.zp-v2 .zp-card ol{margin:0;padding-left:1.35em}
 .zp-v2 .zp-status:empty{display:none}
-.zp-v2 :is(#food-form,#gift-form){scroll-margin-top:24px}
+.zp-v2 :is(#food-form,#gift-form,#claim-form,#contract-form,#analizy-form,#zhkh-form,#pismo-form,#answer-form,#choose-form){scroll-margin-top:96px}
 .zp-v2 .zp-clear-form{display:inline-flex!important;justify-self:start;align-items:center;min-height:var(--zp-control);border:1px solid var(--zp-green);border-radius:var(--zp-radius-control);color:var(--zp-green-dark);background:var(--zp-card);font-size:var(--zp-control-text);font-weight:700;padding:10px 16px;cursor:pointer;margin:0!important}
 .zp-v2 .zp-clear-form:disabled{opacity:.55;cursor:not-allowed}
 .zp-v2 .zp-paywall-box a.primary,.zp-v2 .zp-paywall-box a.secondary{display:inline-flex!important;align-items:center;min-height:var(--zp-action);border:1px solid var(--zp-green)!important;border-radius:var(--zp-radius-control)!important;font-size:var(--zp-control-text);font-weight:700}
@@ -36,7 +38,7 @@
  .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav{gap:2px;flex-wrap:nowrap}
  .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a{flex:1 1 auto;padding-inline:4px;justify-content:center;white-space:nowrap}
 }
-@media(max-width:374px){
+@media(max-width:419px){
  .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
  .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a{grid-column:span 2}
  .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a:nth-last-child(-n+2){grid-column:span 3}
