@@ -92,8 +92,9 @@
       </article>
     </div>
     <nav class="guide-links zp-choices" aria-label="Полезные разделы">
+      <a href="/chto-otvetit-na-trebovanie-nalogovoy/" class="zp-button zp-button-secondary">Что ответить на письмо ФНС</a>
+      <a href="/chto-otvetit-pristavam-fssp/" class="zp-button zp-button-secondary">Постановление от приставов (ФССП)</a>
       <a href="/pretenziya/" class="zp-button zp-button-secondary">Составить претензию или возражение</a>
-      <a href="/dogovor/" class="zp-button zp-button-secondary">Проверить договор или оферту</a>
       <a href="/zhkh/" class="zp-button zp-button-secondary">Разобрать квитанцию ЖКХ</a>
       <a href="/esche/" class="zp-button zp-button-secondary">Все инструменты сервиса</a>
     </nav>
@@ -121,6 +122,7 @@ const tool = window.ZHITPRO_ACCESS.createToolController({
   fromSlug: "pismo",
   returnPath: "/pismo/",
   submitBtnText: "Разобрать письмо →",
+  prefill: { storageKey: "zhitpro_pismo_prefill", textFieldId: "pi-text" },
 });
 
 function esc(s) {
