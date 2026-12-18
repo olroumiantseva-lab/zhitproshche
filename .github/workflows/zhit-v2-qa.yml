@@ -1,0 +1,28 @@
+name: Zhit proshche v2 QA (test branch only)
+on:
+  push:
+    branches:
+      - design/zhit-proshche-2-stage1-20261218
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-tests:
+    if: github.ref == 'refs/heads/design/zhit-proshche-2-stage1-20261218'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests (mock API, no secrets)
+        run: node --test tests/*.test.cjs
+      - name: Install Playwright from declared dev dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test all routes and interaction scenarios in local browser
+        run: npx playwright test --reporter=list --workers=2
