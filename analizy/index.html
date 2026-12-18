@@ -99,9 +99,10 @@
       </article>
     </div>
     <nav class="guide-links zp-choices" aria-label="Полезные разделы">
+      <a href="/rasshifrovat-obshchiy-analiz-krovi/" class="zp-button zp-button-secondary">Общий анализ крови (ОАК)</a>
+      <a href="/rasshifrovat-biohimicheskiy-analiz-krovi/" class="zp-button zp-button-secondary">Биохимический анализ крови</a>
       <a href="/dogovor/" class="zp-button zp-button-secondary">Разобрать сложный документ или договор</a>
       <a href="/pretenziya/" class="zp-button zp-button-secondary">Составить претензию в клинику или сервис</a>
-      <a href="/vybrat/" class="zp-button zp-button-secondary">Сравнить два варианта</a>
       <a href="/esche/" class="zp-button zp-button-secondary">Все инструменты сервиса</a>
     </nav>
   </section>
@@ -128,6 +129,7 @@ const tool = window.ZHITPRO_ACCESS.createToolController({
   fromSlug: "analizy",
   returnPath: "/analizy/",
   submitBtnText: "Расшифровать анализы →",
+  prefill: { storageKey: "zhitpro_analizy_prefill", textFieldId: "an-text" },
 });
 
 function esc(s) {

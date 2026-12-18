@@ -89,8 +89,9 @@
       </article>
     </div>
     <nav class="guide-links zp-choices" aria-label="Полезные разделы">
+      <a href="/proverit-kvitanciyu-za-otoplenie/" class="zp-button zp-button-secondary">Проверить начисления за отопление</a>
+      <a href="/proverit-nachisleniya-odn-v-kvitancii/" class="zp-button zp-button-secondary">Проверить начисления ОДН (СОИ)</a>
       <a href="/pretenziya-v-upravlyayushchuyu-kompaniyu/" class="zp-button zp-button-secondary">Претензия в управляющую компанию</a>
-      <a href="/pretenziya/" class="zp-button zp-button-secondary">Составить досудебную претензию</a>
       <a href="/pismo/" class="zp-button zp-button-secondary">Разобрать письмо от УК или приставов</a>
       <a href="/esche/" class="zp-button zp-button-secondary">Все инструменты сервиса</a>
     </nav>
@@ -118,6 +119,7 @@ const tool = window.ZHITPRO_ACCESS.createToolController({
   fromSlug: "zhkh",
   returnPath: "/zhkh/",
   submitBtnText: "Проверить квитанцию →",
+  prefill: { storageKey: "zhitpro_zhkh_prefill", textFieldId: "zh-text" },
 });
 
 function esc(s) {
