@@ -112,3 +112,15 @@
 }
 /* Illustrated catalog cards keep photos aligned and the call to action at the bottom. */
 .zp-v2 .zp-rollout .zp-catalog-card:has(img){grid-template-rows:auto auto auto 1fr auto}
+
+/* Visual acceptance: balanced weekly article and matching pricing grid. */
+.zp-v2 .weekly-page .seo-rich-copy>article:first-child{grid-column:1/-1}
+.zp-v2 .zp-rollout.zp-pricing{max-width:calc(var(--zp-width) + 2 * var(--zp-gutter))}
+.zp-v2 .zp-pricing .pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+@media(max-width:850px){.zp-v2 .zp-pricing .pricing-grid{grid-template-columns:minmax(0,1fr)}}
+.zp-v2 .zp-rollout .zp-hero-photo{min-width:0}
+
+.zp-v2 .more-page section[aria-labelledby=more-lists] .more-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zp-v2 .more-page section[aria-labelledby=more-docs] .more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.zp-v2 .more-page section:is([aria-labelledby=more-lists],[aria-labelledby=more-docs]) .more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.zp-v2 .more-page section:is([aria-labelledby=more-lists],[aria-labelledby=more-docs]) .more-grid{grid-template-columns:minmax(0,1fr)}}

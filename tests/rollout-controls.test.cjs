@@ -24,10 +24,10 @@ test('legacy native select remains API source; real choices synchronize, reset a
  vm.runInNewContext(source,{document,Event:class{constructor(type,opts){this.type=type;Object.assign(this,opts)}},queueMicrotask:fn=>fn()});
  assert.equal(select.hidden,true);assert.equal(label.removed,true);
  const [legend,wrapper,native]=label.fieldset.children;assert.equal(legend.textContent,'Как ответить?');assert.equal(native,select);
- const [a,b,c]=wrapper.children;assert.equal(c.attributes['aria-pressed'],'true');assert.equal(a.attributes['aria-pressed'],'false');
+ const [b,c]=wrapper.children;assert.equal(wrapper.children.length,2);assert.equal(c.attributes['aria-pressed'],'true');assert.equal(b.attributes['aria-pressed'],'false');
  b.fire('click');assert.equal(select.value,'Мягко');assert.equal(b.attributes['aria-pressed'],'true');assert.equal(c.attributes['aria-pressed'],'false');
  select.value='Спокойно';document.fire('click');assert.equal(c.attributes['aria-pressed'],'true');
- select.value='';form.fire('reset');assert.equal(a.attributes['aria-pressed'],'true');assert.equal(c.attributes['aria-pressed'],'false');
+ select.value='';form.fire('reset');assert.equal(b.attributes['aria-pressed'],'false');assert.equal(c.attributes['aria-pressed'],'false');
 });
 test('article ingredient buttons add/remove and mirror typed values',()=>{
  const field=node();field.value='рис';field.maxLength=1000;

@@ -32,3 +32,12 @@
 @media(max-width:640px){.zp-v2 .zp-grid-four{grid-template-columns:minmax(0,1fr)}.zp-v2 .zp-access-link{font-size:14px;min-height:44px;padding:8px 10px}.zp-v2 .zp-card-link .zp-button{justify-self:stretch}.zp-v2 .zp-hero .zp-button{justify-self:stretch}.zp-v2 .zp-card-link{grid-template-rows:auto}}
 .zp-v2 #tools,.zp-v2 #site-tools,.zp-v2 #gift-results,.zp-v2 #results,.zp-v2 #recipe-detail{scroll-margin-top:110px}
 @media(max-width:640px){.zp-v2 #tools,.zp-v2 #site-tools,.zp-v2 #gift-results,.zp-v2 #results,.zp-v2 #recipe-detail{scroll-margin-top:20px}}
+@media(max-width:640px){
+ .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav{gap:2px;flex-wrap:nowrap}
+ .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a{flex:1 1 auto;padding-inline:4px;justify-content:center;white-space:nowrap}
+}
+@media(max-width:374px){
+ .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+ .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a{grid-column:span 2}
+ .zp-v2 .zp-header-inner:has(.zp-access-link) .zp-nav a:nth-last-child(-n+2){grid-column:span 3}
+}

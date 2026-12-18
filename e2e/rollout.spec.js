@@ -43,3 +43,30 @@ test('возврат после оплаты не теряет параметр�
  await page.goto('/podpiska/success/?test=1');
  await expect(page).toHaveURL(/\/podpiska\/\?test=1&status=success/);
 });
+
+test('visual acceptance: navigation, illustrated catalog and free plan',async({page},info)=>{
+  test.skip(info.project.name!=='desktop','explicit visual widths tested once');
+  await page.goto('/');
+  for(const width of [320,375,390,768,1024,1440]){
+    await page.setViewportSize({width,height:900});
+    const rows=await page.locator('.zp-nav a').evaluateAll(as=>[...new Set(as.map(a=>Math.round(a.getBoundingClientRect().top)))].length);
+    if(width>=375 && width<=640) expect(rows).toBe(1);
+    if(width===320) expect(rows).toBe(2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  }
+  await page.goto('/otvetit/');
+  await expect(page.getByRole('button',{name:'Выберите вариант',exact:true})).toHaveCount(0);
+  await expect(page.locator('form button[aria-pressed=true]')).toHaveCount(0);
+  await page.goto('/esche/');
+  await expect(page.locator('section[aria-labelledby="more-lists"] .zp-card-media')).toHaveCount(4);
+  await page.goto('/podpiska/');
+  await expect(page.locator('.pricing-grid .plan-card')).toHaveCount(3);
+  await expect(page.locator('.pricing-grid a[href="/#tools"]')).toBeVisible();
+  await expect(page.locator('.buy-btn')).toHaveCount(2);
+  await page.goto('/spisok-pokupok/');
+  await expect(page.locator('#shopping-copy')).toBeDisabled();
+  await page.locator('#shopping-input').fill('Яблоки');
+  await page.locator('#shopping-form button').click();
+  await expect(page.locator('#shopping-copy')).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Удалить: Яблоки'})).toHaveClass(/zp-button-secondary/);
+});

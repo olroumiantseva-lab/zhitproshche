@@ -14,7 +14,7 @@
    const fieldset=document.createElement('fieldset');
    const legend=document.createElement('legend');legend.textContent=caption;
    const choices=document.createElement('div');choices.className='zp-choices';
-   const entries=Array.from(select.options).map(option=>{
+   const entries=Array.from(select.options).filter(option=>!(option.value===''&&option.textContent.trim()==='Выберите вариант')).map(option=>{
      const button=document.createElement('button');button.type='button';button.className='zp-choice';
      button.textContent=option.textContent.trim();button.dataset.value=option.value;button.disabled=option.disabled||select.disabled;
      choices.append(button);

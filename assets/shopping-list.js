@@ -52,6 +52,7 @@
   function render() {
     list.replaceChildren();
     empty.hidden = items.length > 0;
+    for (const id of ['shopping-to-home','shopping-copy','shopping-print','shopping-clear']) byId(id).disabled = items.length === 0;
     count.textContent = items.length ? 'Позиций: ' + items.length + ' · Отмечено: ' + items.filter((x) => x.done).length : '';
     items.forEach((item, index) => {
       const row = document.createElement('li');
@@ -80,7 +81,7 @@
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.textContent = 'Удалить';
-      remove.className = 'secondary';
+      remove.className = 'secondary zp-button zp-button-secondary';
       remove.setAttribute('aria-label', 'Удалить: ' + item.name);
       remove.addEventListener('click', () => {
         status.textContent = '';
