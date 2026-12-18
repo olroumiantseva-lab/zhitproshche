@@ -1,0 +1,126 @@
+/* Production continuation. Legacy class names are retained only for live JS and semantic roles.
+   This stylesheet uses only the approved v2 tokens, not the former visual stylesheet. */
+.zp-v2 .zp-rollout{padding-bottom:var(--zp-section)}
+.zp-v2 .zp-rollout.zp-section{margin-inline:auto}
+.zp-v2 .zp-rollout .eyebrow{font-size:var(--zp-small);font-weight:700;color:var(--zp-green-dark)}
+.zp-v2 .zp-rollout .lead,.zp-v2 .zp-rollout .guide-lead{color:var(--zp-muted)}
+.zp-v2 .zp-rollout .dinner-title span{display:inline}
+.zp-v2 .zp-rollout .dinner-title span+span::before{content:" "}
+.zp-v2 .zp-rollout .dinner-title br{display:initial}
+.zp-v2 .zp-rollout .zp-hero{margin-block:32px var(--zp-section);gap:32px}
+.zp-v2 .zp-rollout .zp-text-hero{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;align-items:start}
+.zp-v2 .zp-rollout .zp-article-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--zp-gap);align-items:center}
+.zp-v2 .zp-rollout .zp-article-hero.zp-text-hero{grid-template-columns:minmax(0,1fr)}
+.zp-v2 .zp-rollout .zp-article-hero>:not(.seo-recipe-copy):not(.zp-hero-photo):not(.travel-hero-visual){grid-column:1/-1}
+.zp-v2 .zp-rollout .zp-hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--zp-radius-large)}
+.zp-v2 .zp-rollout .zp-article-hero .seo-recipe-copy{min-width:0}
+.zp-v2 .zp-rollout .zp-benefits{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zp-v2 .zp-rollout .zp-benefits>div{display:grid;gap:6px;min-width:0;padding:var(--zp-pad);border:1px solid var(--zp-border);border-radius:var(--zp-radius);background:var(--zp-card)}
+.zp-v2 .zp-rollout .seo-benefits small,.zp-v2 .zp-rollout .seo-benefits strong{display:block}
+.zp-v2 .zp-rollout .seo-benefits small{color:var(--zp-muted);font-size:var(--zp-small)}
+.zp-v2 .zp-rollout .seo-icon{display:none}
+.zp-v2 .zp-rollout .seo-rich-copy{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.zp-v2 .zp-rollout .seo-rich-copy>.food-wide,.zp-v2 .zp-rollout .seo-rich-copy>.weekly-menu-article,.zp-v2 .zp-rollout .seo-rich-copy>h2,.zp-v2 .zp-rollout .seo-rich-copy>p{grid-column:1/-1}
+.zp-v2 .zp-rollout .seo-action{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.zp-v2 .zp-rollout .seo-action>div,.zp-v2 .zp-rollout .travel-promo>div:first-child{display:grid;gap:8px;min-width:0}
+.zp-v2 .zp-rollout .seo-links>div{display:flex;flex-wrap:wrap;gap:8px}
+.zp-v2 .zp-rollout .seo-tags{align-items:center;gap:8px}
+.zp-v2 .zp-rollout .seo-tags>span{font-size:var(--zp-small);color:var(--zp-muted)}
+.zp-v2 .zp-rollout form{width:100%;max-width:100%;min-width:0}
+.zp-v2 .zp-rollout form .zp-label{margin-bottom:0}
+.zp-v2 .zp-rollout form label:has(>input:not([type=radio]):not([type=checkbox])){display:grid;gap:8px}
+.zp-v2 .zp-rollout form textarea{min-height:132px}
+.zp-v2 .zp-rollout form select,.zp-v2 .zp-rollout form input:not([type=radio]):not([type=checkbox]):not([type=file]){min-width:0}
+.zp-v2 .zp-rollout form [type=submit]{width:100%}
+.zp-v2 .zp-rollout .answer-options,.zp-v2 .zp-rollout .choose-options-row{grid-template-columns:minmax(0,1fr)}
+.zp-v2 .zp-rollout :is(.chicken-cut,.quick-time){display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.zp-v2 .zp-rollout :is(.chicken-cut,.quick-time)>span{flex-basis:100%;font-weight:700;font-size:var(--zp-control-text)}
+.zp-v2 .zp-rollout :is(.chicken-cut,.quick-time) label{display:inline-flex;align-items:center;position:relative;cursor:pointer;min-height:var(--zp-control);padding:10px 16px;border:1px solid var(--zp-border);border-radius:var(--zp-radius-control);background:var(--zp-card);margin:0;color:var(--zp-ink);font:700 var(--zp-control-text)/1.35 "ZP Inter",sans-serif}
+.zp-v2 .zp-rollout :is(.chicken-cut,.quick-time) input{position:absolute;width:1px;height:1px;opacity:0}
+.zp-v2 .zp-rollout :is(.chicken-cut,.quick-time) label:has(input:checked){background:var(--zp-green);border-color:var(--zp-green);color:white}
+.zp-v2 .zp-rollout :is(.chicken-cut,.quick-time) label:has(input:focus-visible){outline:3px solid var(--zp-green-dark);outline-offset:3px}
+.zp-v2 .zp-rollout :is(.answer-benefits,.choose-benefits){grid-template-columns:repeat(3,minmax(0,1fr))}
+.zp-v2 .zp-rollout :is(.answer-benefits,.choose-benefits)>article{display:grid;gap:8px}
+.zp-v2 .zp-rollout :is(.answer-examples,.choose-examples)>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--zp-gap)}
+.zp-v2 .zp-rollout .zp-example-card{display:grid;text-align:left;justify-items:start;gap:8px;background:var(--zp-card);border:1px solid var(--zp-border);border-radius:var(--zp-radius);padding:var(--zp-pad);font-size:var(--zp-control-text);font-weight:400}
+.zp-v2 .zp-rollout button.zp-example-card:hover{border-color:var(--zp-green);background:var(--zp-tint)}
+.zp-v2 .zp-rollout .zp-example-card small{color:var(--zp-green-dark);font-weight:700}
+.zp-v2 .zp-rollout .seo-answer-example{display:grid;gap:12px}
+.zp-v2 .zp-rollout .seo-answer-reply,.zp-v2 .zp-rollout .doc-pre,.zp-v2 .zp-rollout .doc-text{background:var(--zp-tint);border-radius:var(--zp-radius-control);padding:var(--zp-pad);white-space:pre-wrap;overflow-wrap:anywhere}
+.zp-v2 .zp-rollout .seo-answer-cta{display:grid;gap:12px}
+.zp-v2 .zp-rollout .answer-results>article,.zp-v2 .zp-rollout .compare-grid>article,.zp-v2 .zp-rollout .doc-box,.zp-v2 .zp-rollout .risk-item,.zp-v2 .zp-rollout .dev-item,.zp-v2 .zp-rollout .compare-criteria,.zp-v2 .zp-rollout .compare-conclusion{display:grid;gap:12px;padding:var(--zp-pad);border:1px solid var(--zp-border);background:var(--zp-card);border-radius:var(--zp-radius)}
+.zp-v2 .zp-rollout .compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--zp-gap)}
+.zp-v2 .zp-rollout .risk-item,.zp-v2 .zp-rollout .dev-item{padding:16px;background:var(--zp-error-bg)}
+.zp-v2 .zp-rollout .risk-item strong,.zp-v2 .zp-rollout .dev-status{color:var(--zp-error)}
+.zp-v2 .zp-rollout .dev-item.is-normal{background:var(--zp-tint)}
+.zp-v2 .zp-rollout .dev-item.is-normal .dev-status{color:var(--zp-green-dark)}
+.zp-v2 .zp-rollout .doc-box :is(ul,ol),.zp-v2 .zp-rollout .compare-grid ul{margin:0;padding-left:1.35em}
+.zp-v2 .zp-rollout .copy-answer,.zp-v2 .zp-rollout .copy-btn,.zp-v2 .zp-rollout button.secondary,.zp-v2 .zp-rollout a.secondary,.zp-v2 .zp-rollout .pay-banner a,.zp-v2 .zp-rollout .pay-banner button,.zp-v2 .zp-rollout .doc-box button.primary{display:inline-flex;align-items:center;justify-content:center;min-height:var(--zp-control);font:700 var(--zp-control-text)/1.35 "ZP Inter",sans-serif;padding:10px 16px;border:1px solid var(--zp-green);border-radius:var(--zp-radius-control);color:var(--zp-green-dark);background:var(--zp-card);text-decoration:none;cursor:pointer}
+.zp-v2 .zp-rollout .doc-box button.primary{background:var(--zp-green);color:#fff;min-height:var(--zp-action)}
+.zp-v2 .zp-rollout .photo-box input[type=file]{min-height:44px}
+.zp-v2 .zp-rollout .photo-list:empty,.zp-v2 #current-access-note:empty,.zp-v2 #shopping-count:empty{display:none}
+.zp-v2 .zp-rollout .photo-chip{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--zp-border);border-radius:var(--zp-radius-control);background:var(--zp-tint)}
+.zp-v2 .zp-rollout .photo-box>div:not(.photo-list){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.zp-v2 .zp-rollout .zp-catalog-card{grid-template-rows:auto auto 1fr auto}
+.zp-v2 .zp-rollout .zp-catalog-card strong{font-size:var(--zp-h3);line-height:1.3}
+.zp-v2 .zp-rollout .zp-catalog-card span{color:var(--zp-muted)}
+.zp-v2 .zp-rollout .zp-catalog-card em{font-style:normal;color:var(--zp-green-dark);font-weight:700}
+.zp-v2 .zp-rollout.zp-pricing{max-width:900px;margin-inline:auto}
+.zp-v2 .zp-rollout .plan-price{font-size:var(--zp-h1);line-height:1.2;font-weight:700;color:var(--zp-green-dark)}
+.zp-v2 .zp-rollout .plan-price span{font-size:var(--zp-body);color:var(--zp-muted);font-weight:400}
+.zp-v2 .zp-rollout .plan-card.is-featured{border-color:var(--zp-green);border-width:2px}
+.zp-v2 .zp-rollout .plan-card{grid-template-rows:auto auto 1fr auto}
+.zp-v2 .zp-rollout .pay-banner.is-ok{background:var(--zp-tint);border:1px solid var(--zp-green)}
+.zp-v2 .zp-rollout .pay-banner.is-err{background:var(--zp-error-bg);color:var(--zp-error);border:1px solid var(--zp-error)}
+.zp-v2 .zp-rollout .zp-shopping-form{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.zp-v2 #shopping-items{list-style:none;padding:0;display:grid;gap:8px;margin:0}
+.zp-v2 #shopping-items li{border-color:var(--zp-border)!important;border-radius:var(--zp-radius-control)!important}
+.zp-v2 .zp-rollout input[type=checkbox]{accent-color:var(--zp-green);width:22px;height:22px;flex-shrink:0}
+.zp-v2 .zp-rollout .weekly-days,.zp-v2 .zp-rollout .weekly-day,.zp-v2 .zp-rollout .weekly-meal,.zp-v2 .zp-rollout .food-categories,.zp-v2 .zp-rollout .food-steps{display:grid;gap:12px;min-width:0}
+.zp-v2 .zp-rollout .weekly-day{border:1px solid var(--zp-border);border-radius:var(--zp-radius);padding:var(--zp-pad)}
+.zp-v2 .zp-rollout .weekly-meal{background:var(--zp-paper);border-radius:var(--zp-radius-control);padding:16px}
+.zp-v2 .zp-rollout .weekly-meal strong{color:var(--zp-green-dark)}
+.zp-v2 .zp-rollout .food-categories dd{margin:0 0 10px}
+.zp-v2 .zp-rollout .food-categories dt{font-weight:700;color:var(--zp-green-dark)}
+.zp-v2 .zp-rollout pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font:inherit;background:var(--zp-tint);padding:16px;border-radius:var(--zp-radius-control)}
+.zp-v2 .zp-rollout .travel-hero-visual{display:grid;place-items:center;min-width:0;background:var(--zp-tint);border-radius:var(--zp-radius-large);padding:var(--zp-pad)}
+.zp-v2 .zp-rollout .travel-suitcase{display:grid;gap:12px;background:var(--zp-card);border:1px solid var(--zp-border);border-radius:var(--zp-radius);padding:var(--zp-pad)}
+.zp-v2 .zp-rollout .travel-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.zp-v2 .zp-rollout .travel-item{display:flex;align-items:center;gap:12px;min-height:var(--zp-control);padding:12px;border:1px solid var(--zp-border);border-radius:var(--zp-radius-control);cursor:pointer}
+.zp-v2 .zp-rollout .travel-item:has(input:checked){background:var(--zp-tint);border-color:var(--zp-green)}
+.zp-v2 .zp-rollout .travel-progress-track{height:8px;background:var(--zp-border);border-radius:20px;overflow:hidden}
+.zp-v2 #travel-progress-fill{display:block;height:100%;background:var(--zp-green);width:0;transition:width .2s}
+.zp-v2 .zp-rollout.zp-info{max-width:900px;margin:var(--zp-section) auto;display:grid;gap:16px}
+.zp-v2 .zp-rollout.zp-info h2{margin-top:16px}
+.zp-v2 .zp-rollout :is(h2,h3,[id]){scroll-margin-top:110px}
+.zp-v2 .zp-rollout :is(ul,ol){padding-left:1.35em}
+.zp-v2 .zp-rollout li+li{margin-top:4px}
+.zp-v2 .zp-rollout .travel-list,.zp-v2 #shopping-items{padding-left:0}
+@media(max-width:900px){.zp-v2 .zp-rollout .zp-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .zp-v2 .zp-rollout :is(.zp-article-hero,.seo-rich-copy,.seo-action,.compare-grid,.travel-list,.zp-benefits,.answer-benefits,.choose-benefits,.zp-shopping-form){grid-template-columns:minmax(0,1fr)}
+ .zp-v2 .zp-rollout :is(.answer-examples,.choose-examples)>div{grid-template-columns:minmax(0,1fr)}
+ .zp-v2 .zp-rollout .zp-hero{gap:20px}
+ .zp-v2 .zp-rollout :is(h2,h3,[id]){scroll-margin-top:20px}
+ .zp-v2 #shopping-items li{flex-wrap:wrap}
+}
+@media print{
+ .zp-v2 .zp-header,.zp-v2 .zp-footer,.zp-v2 .zp-skip,.zp-v2 .travel-page>:not(.travel-checklist),.zp-v2 .travel-tools,.zp-v2 .travel-progress-track,.zp-v2 .shopping-tool-actions,.zp-v2 #shopping-form,.zp-v2 #shopping-items button{display:none!important}
+ .zp-v2 .travel-page .travel-checklist{border:none;padding:0}
+ .zp-v2 .travel-page .travel-list{grid-template-columns:1fr}
+ .zp-v2 .travel-page .travel-item{break-inside:avoid}
+}
+/* Illustrated catalog cards keep photos aligned and the call to action at the bottom. */
+.zp-v2 .zp-rollout .zp-catalog-card:has(img){grid-template-rows:auto auto auto 1fr auto}
+
+/* Visual acceptance: balanced weekly article and matching pricing grid. */
+.zp-v2 .weekly-page .seo-rich-copy>article:first-child{grid-column:1/-1}
+.zp-v2 .zp-rollout.zp-pricing{max-width:calc(var(--zp-width) + 2 * var(--zp-gutter))}
+.zp-v2 .zp-pricing .pricing-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+@media(max-width:850px){.zp-v2 .zp-pricing .pricing-grid{grid-template-columns:minmax(0,1fr)}}
+.zp-v2 .zp-rollout .zp-hero-photo{min-width:0}
+
+.zp-v2 .more-page section[aria-labelledby=more-lists] .more-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zp-v2 .more-page section[aria-labelledby=more-docs] .more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.zp-v2 .more-page section:is([aria-labelledby=more-lists],[aria-labelledby=more-docs]) .more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.zp-v2 .more-page section:is([aria-labelledby=more-lists],[aria-labelledby=more-docs]) .more-grid{grid-template-columns:minmax(0,1fr)}}

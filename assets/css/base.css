@@ -1,0 +1,19 @@
+@font-face{font-family:ZP Inter;src:url('../fonts/inter-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:ZP Inter;src:url('../fonts/inter-bold.woff') format('woff');font-weight:600 900;font-display:swap}
+.zp-v2,.zp-v2 *,.zp-v2 *::before,.zp-v2 *::after{box-sizing:border-box}
+.zp-v2{margin:0;background:var(--zp-paper);color:var(--zp-ink);font:400 var(--zp-body)/1.55 "ZP Inter",system-ui,sans-serif;overflow-wrap:anywhere;scroll-padding-top:100px}
+.zp-v2 h1,.zp-v2 h2,.zp-v2 h3,.zp-v2 p{margin:0}
+.zp-v2 h1{font-size:var(--zp-h1);line-height:1.13;letter-spacing:-.035em;font-weight:700}
+.zp-v2 h2{font-size:var(--zp-h2);line-height:1.23;letter-spacing:-.025em;font-weight:700}
+.zp-v2 h3{font-size:var(--zp-h3);line-height:1.3;font-weight:700}
+.zp-v2 a{color:var(--zp-green-dark);text-underline-offset:3px}
+.zp-v2 button,.zp-v2 input,.zp-v2 textarea,.zp-v2 select{font:inherit}
+.zp-v2 img{display:block;max-width:100%;height:auto}
+.zp-v2 :focus-visible{outline:3px solid var(--zp-green-dark);outline-offset:3px}
+.zp-v2 [hidden]{display:none!important}
+.zp-v2 fieldset{margin:0;padding:0;border:0;min-width:0}
+.zp-v2 legend{padding:0;margin-bottom:10px;font-size:var(--zp-control-text);font-weight:700}
+.zp-v2 .zp-muted{color:var(--zp-muted)}
+.zp-v2 .zp-small{font-size:var(--zp-small)}
+.zp-v2 .zp-skip{position:absolute;top:-120px;left:8px;z-index:100;background:white;padding:12px}
+.zp-v2 .zp-skip:focus{top:8px}

@@ -1,0 +1,7 @@
+/* Only the non-production design reference uses these styles. */
+.zp-v2 .zp-demo-intro{max-width:760px}
+.zp-v2 .zp-demo-anchor{scroll-margin-top:100px}
+.zp-v2 .zp-demo-result{border-top:1px solid var(--zp-border);padding-top:16px}
+.zp-v2 .zp-swatch{height:48px;border-radius:12px;border:1px solid var(--zp-border)}
+.zp-v2 .zp-demo-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--zp-gap)}
+@media(max-width:760px){.zp-v2 .zp-demo-layout{grid-template-columns:minmax(0,1fr)}}
