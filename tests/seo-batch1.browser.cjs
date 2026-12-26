@@ -25,7 +25,8 @@ const base = process.env.ZP_TEST_URL || 'http://127.0.0.1:4173';
  fs.mkdirSync('seo-review',{recursive:true});
  try {
   for (const width of [320,375,390,640,768,1024,1440,1920,2560,3840]) {
-    const p = await ctx.newPage({viewport:{width,height:950}});
+    const p = await ctx.newPage();
+    await p.setViewportSize({width,height:950});
     const errors=[];
     p.on('pageerror', e=>errors.push(String(e)));
     for (const url of routes) {
@@ -42,8 +43,9 @@ const base = process.env.ZP_TEST_URL || 'http://127.0.0.1:4173';
         const hero=document.querySelector('section.zp-hero');
         const h1=document.querySelector('h1');
         let over=[...document.querySelectorAll('main *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&(r.left<-1||r.right>innerWidth+1)}).map(el=>el.tagName+'.'+el.className).slice(0,8);
-        return {overflow:document.documentElement.scrollWidth>innerWidth,over,image:img.complete&&img.naturalWidth===1600&&img.naturalHeight===1200,hero:hero.getBoundingClientRect().width,h1:getComputedStyle(h1).fontSize,columns:getComputedStyle(hero).gridTemplateColumns.split(' ').length};
+        return {viewport:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth,over,image:img.complete&&img.naturalWidth===1600&&img.naturalHeight===1200,hero:hero.getBoundingClientRect().width,h1:getComputedStyle(h1).fontSize,columns:getComputedStyle(hero).gridTemplateColumns.split(' ').length};
       });
+      assert.equal(measured.viewport,width,url+' viewport');
       assert.equal(measured.overflow,false, url+' '+width+' '+JSON.stringify(measured));
       assert.deepEqual(measured.over,[],url+' '+width);
       assert.equal(measured.image,true,url);
@@ -54,7 +56,8 @@ const base = process.env.ZP_TEST_URL || 'http://127.0.0.1:4173';
     }
     await p.close(); console.log('PASS 5 pages @ '+width);
   }
-  const p=await ctx.newPage({viewport:{width:375,height:900}});
+  const p=await ctx.newPage();
+  await p.setViewportSize({width:375,height:900});
   await p.goto(base+routes[1]);
   await p.getByRole('link',{name:'Подобрать подарок маме →',exact:true}).first().click();
   assert.equal(await p.locator('#gift-person').inputValue(),'Маме');
