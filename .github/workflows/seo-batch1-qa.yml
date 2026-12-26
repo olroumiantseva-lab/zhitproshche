@@ -1,0 +1,48 @@
+name: SEO batch 1 QA
+on:
+  push:
+    branches:
+      - seo/first-five-2026-12-26
+  pull_request:
+    paths:
+      - 'chto-prigotovit-v-aerogrile/**'
+      - 'chto-podarit-mame-na-den-rozhdeniya/**'
+      - 'chto-podarit-muzhu-na-den-rozhdeniya/**'
+      - 'chto-prigotovit-iz-kartoshki-i-farsha/**'
+      - 'kak-otvetit-na-blagodarnost/**'
+      - 'assets/js/seo-actions.js'
+      - 'assets/js/gift-guide-prefill.js'
+      - 'tests/seo-batch1.browser.cjs'
+      - '.github/workflows/seo-batch1-qa.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.cjs
+      - name: Install declared browser dependency
+        run: |
+          if [ -d node_modules ]; then mv node_modules "$RUNNER_TEMP/checked-in-node_modules"; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Check responsive layout and client path (no live API)
+        run: |
+          node e2e/server.js &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ -o /dev/null && break; sleep 1; done
+          node tests/seo-batch1.browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-batch1-review
+          path: seo-review/
+          retention-days: 7
