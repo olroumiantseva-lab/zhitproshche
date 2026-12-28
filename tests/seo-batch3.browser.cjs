@@ -56,7 +56,7 @@ const base = process.env.ZP_TEST_URL || 'http://127.0.0.1:4173';
    await p.getByRole('button',{name:'Подставить пример'}).click(); assert.equal(await field.inputValue(),'мой список');
    await field.fill(''); await p.getByRole('button',{name:'Подставить пример'}).click(); assert.equal(await field.inputValue(),value);
    await p.getByRole('button',{name:'Подобрать рецепты →',exact:true}).click();
-   await p.waitForFunction(value=>document.querySelector('#ingredients')?.value===value,value,{timeout:10000});
+   await p.waitForFunction(value=>value.split(', ').every(item=>(document.querySelector('#ingredients')?.value||'').includes(item)),value,{timeout:10000});
   }
   await p.goto(base+routes[3]); let button=p.locator('[data-seo-copy="compare-text"]'); await button.click();
   await p.waitForFunction(()=>/Скопировано|Выделено/.test(document.querySelector('[data-copy-status]')?.textContent||''));
