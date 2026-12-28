@@ -3,7 +3,7 @@
   'use strict';
   function prefill() {
     const recipient = new URLSearchParams(location.search).get('gift_for');
-    const map = {mom:'Маме',husband:'Мужу'};
+    const map = {mom:'Маме',husband:'Мужу',dad:'Папе',wife:'Жене'};
     if (!Object.hasOwn(map,recipient)) return;
     window.ZP_UI?.init();
     const person = document.querySelectorAll('#gift-person-choices button[data-value]');
